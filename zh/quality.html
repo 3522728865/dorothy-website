@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>品质追溯｜Dorothy — 质检路线与证据链</title>
+  <meta name="description" content="品质不是抽检，是每块板的证据链。查看 Dorothy 的六个质检节点、每块板至少三道独立质检与质量体系认证。">
+  <meta name="theme-color" content="#0C4D43">
+  <link rel="icon" href="../assets/img/dorothy-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top" data-page="quality" data-lang="zh">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-hdi" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+    <symbol id="i-thermal" viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 9-12h-6l1-8Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11Z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html" aria-label="Dorothy — 首页">
+        <img class="wordmark-mark" src="../assets/img/dorothy-mark.svg" width="64" height="64" alt="">
+        <span class="wordmark-name">Dorothy<span class="wordmark-dot">.</span></span>
+        <span class="wordmark-meta">PCB / PCBA<br>深圳</span>
+      </a>
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+<a href="capabilities.html">制造能力</a>
+<a href="industries.html">行业方案</a>
+<a href="factory.html">工厂实景</a>
+<a href="quality.html" class="is-active" aria-current="page">品质追溯</a>
+<a href="contact.html">获取报价</a>
+      </nav>
+      <a class="btn btn-primary btn-small header-cta" href="contact.html">
+        <span>预约 DFM 评审</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
+      <div class="lang-switch" role="group" aria-label="选择语言">
+        <a href="quality.html" lang="zh-CN" hreflang="zh-CN" title="中文 (ZH)" aria-label="中文 (ZH)" aria-current="true">中文 ZH</a>
+<a href="../quality.html" lang="en" hreflang="en" title="English (EN)" aria-label="English (EN)">EN</a>
+<a href="../es/quality.html" lang="es" hreflang="es" title="Español (ES)" aria-label="Español (ES)">ES</a>
+<a href="../ja/quality.html" lang="ja" hreflang="ja" title="日本語 (JA)" aria-label="日本語 (JA)">JA</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="打开导航菜单" data-open-label="打开导航菜单" data-close-label="关闭导航菜单">
+        <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <nav aria-label="移动端导航">
+        <a href="index.html">首页 <span>01</span></a>
+<a href="capabilities.html">制造能力 <span>02</span></a>
+<a href="industries.html">行业方案 <span>03</span></a>
+<a href="factory.html">工厂实景 <span>04</span></a>
+<a href="quality.html" class="is-active" aria-current="page">品质追溯 <span>05</span></a>
+<a href="contact.html">获取报价 <span>06</span></a>
+      </nav>
+      <a class="btn btn-primary mobile-nav-cta" href="contact.html">
+        <span>预约 DFM 评审</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
+      <p class="mobile-nav-meta">深圳 · 福永 / 45,000㎡ 智造基地</p>
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="section quality" id="quality" aria-labelledby="quality-title">
+      <div class="quality-grid-bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="quality-grid">
+          <div class="quality-copy reveal">
+            <p class="section-meta section-meta-light"><span class="section-no">05</span><span class="meta-line" aria-hidden="true"></span><span>品质体系</span></p>
+            <h1 id="quality-title">品质不是抽检，<br><span class="text-amber">是每块板的证据链。</span></h1>
+            <p class="quality-lead">从 IQC 来料检验、3D SPI、AOI 与 X-Ray，到 ICT / FCT 与 OQC 出货确认，我们把关键节点写进流程，把每一次判断留下记录。</p>
+            <div class="quality-stats"><div><strong>100<small>%</small></strong><span>AOI 覆盖所有 SMT 产线</span></div><div><strong>3<small>+</small></strong><span>每块板至少 3 道独立质检</span></div><div><strong>99.2<small>%</small></strong><span>准时交付率 / OTD</span></div></div>
+            <div class="credentials">
+              <span class="credential-label">体系与合规 / 资质认证</span>
+              <ul class="credential-list">
+                <li>ISO 9001:2015</li><li>IATF 16949</li><li>UL 796</li><li>IPC Class 2/3</li><li>ISO 14001:2015</li><li>RoHS · REACH</li>
+              </ul>
+            </div>
+          </div>
+          <div class="qc-card reveal">
+            <div class="qc-head">
+              <div><span class="mono-label">质检路线 / QUALITY PATH</span><h2>从 IQC 到 OQC 的 6 个节点</h2></div>
+              <span class="qc-status"><i aria-hidden="true"></i>全程可追溯</span>
+            </div>
+            <ol class="qc-steps"><li class="qc-step"><span class="qc-no">01</span><div><h2>IQC 来料检验</h2><p>裸板外观、尺寸、元件批次与可焊性检查。</p></div><span class="qc-check" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></li><li class="qc-step"><span class="qc-no">02</span><div><h2>SPI 锡膏检测</h2><p>3D SPI 检查锡膏体积、面积、高度与偏移。</p></div><span class="qc-check" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></li><li class="qc-step"><span class="qc-no">03</span><div><h2>AOI 光学检测</h2><p>核查缺件、极性、偏移、立碑与焊点质量。</p></div><span class="qc-check" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></li><li class="qc-step"><span class="qc-no">04</span><div><h2>X-Ray 透视检测</h2><p>BGA / QFN 隐藏焊点的空洞、桥连与焊球形态分析。</p></div><span class="qc-check" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></li><li class="qc-step"><span class="qc-no">05</span><div><h2>电测与功能测试</h2><p>ICT / 飞针与 FCT 验证电气连接和系统功能。</p></div><span class="qc-check" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></li><li class="qc-step"><span class="qc-no">06</span><div><h2>终检与出货确认</h2><p>FVI 外观终检 + OQC 核对包装、标签、数量与报告。</p></div><span class="qc-check" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></li></ol>
+            <div class="qc-foot"><span>每块板至少 3 道独立质检</span><span>每批出货都有记录</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid-bg" aria-hidden="true"></div>
+    <div class="footer-watermark" aria-hidden="true">DOROTHY</div>
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-brandline">
+            <img class="footer-mark" src="../assets/img/dorothy-mark-light.svg" width="64" height="64" alt="">
+            <div class="footer-wordmark">Dorothy<span>.</span></div>
+          </div>
+          <p class="footer-tag">精密，<span>看得见<span>。</span></span></p>
+          <p class="footer-blurb">从深圳福永出发，把每一块板做成可验证的交付。</p>
+        </div>
+        <div class="footer-col">
+          <h3>探索网站</h3>
+          <a href="index.html">首页</a>
+<a href="capabilities.html">制造能力</a>
+<a href="industries.html">行业方案</a>
+<a href="factory.html">工厂实景</a>
+<a href="quality.html">品质追溯</a>
+<a href="contact.html">获取报价</a>
+        </div>
+        <div class="footer-col">
+          <h3>核心能力</h3>
+          <a href="capabilities.html">高多层与混压背板</a>
+          <a href="capabilities.html">HDI 与刚柔结合</a>
+          <a href="capabilities.html">厚铜与散热管理</a>
+          <a href="capabilities.html">一站式 PCBA</a>
+        </div>
+        <div class="footer-col footer-col-cta">
+          <h3>启动项目</h3>
+          <a class="footer-big-link" href="contact.html">预约 DFM 评审 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="footer-big-link" href="contact.html">获取打样报价 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <p class="footer-location"><span aria-hidden="true">+</span>深圳 · 福永 / 45,000㎡ 智造基地</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Dorothy · 精密图纸概念站</span>
+        <span>教学演示 · 图片与数据来自所提供的素材包</span>
+        <a class="back-top" href="#top">回到顶部 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

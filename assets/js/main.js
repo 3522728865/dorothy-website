@@ -5,14 +5,13 @@
 
   /* ------------------------------------------------------------------
      sxd25 inquiry delivery configuration
-     SITE_ID is assigned by the instructor: sxd25-01 … sxd25-12.
+     INQUIRY_SOURCE identifies the site owner in the class inquiry register.
      MY_EMAIL receives the email copy through FormSubmit.
      ------------------------------------------------------------------ */
-  const SITE_ID = 'sxd25-XX';
+  const INQUIRY_SOURCE = '王丹霞';
   const MY_EMAIL = '3522728865@qq.com';
   const ENDPOINT = 'https://inquiry-proxy.cpu152650311.workers.dev/inquiry';
   const FORM_SUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/';
-  const CLASS_SOURCE_READY = /^sxd25-(?:0[1-9]|1[0-2])$/.test(SITE_ID);
 
   const doc = document;
   const header = doc.getElementById('siteHeader');
@@ -170,7 +169,7 @@
 
   /* ------------------------------------------------------------------
      6. Inquiry delivery — only on contact.html
-     Email copy via FormSubmit + class inquiry register (source=SITE_ID).
+     Email copy via FormSubmit + class inquiry register (source=王丹霞).
      ------------------------------------------------------------------ */
   const rfqForm = doc.getElementById('rfqForm');
   const formSuccess = doc.getElementById('formSuccess');
@@ -185,8 +184,6 @@
 
   const resetFormButton = doc.getElementById('resetForm');
   const successTitle = doc.getElementById('success-title');
-  const successDesc = doc.getElementById('successDesc');
-  const successDescText = successDesc ? successDesc.textContent : '';
   const successName = doc.getElementById('successName');
   const successProject = doc.getElementById('successProject');
   const successStatus = doc.getElementById('successStatus');
@@ -257,25 +254,12 @@
     }
   }
 
-  function showSuccess(name, project, emailOnly) {
-    if (successTitle) {
-      successTitle.textContent = emailOnly
-        ? (messages.emailOnlySuccess || successTitle.textContent)
-        : (messages.successTitle || successTitle.textContent);
-    }
-    if (successDesc) {
-      successDesc.textContent = emailOnly
-        ? (messages.emailOnlyDesc || successDescText)
-        : successDescText;
-    }
+  function showSuccess(name, project) {
+    if (successTitle) successTitle.textContent = messages.successTitle || successTitle.textContent;
     if (successName) successName.textContent = name || '—';
     if (successProject) successProject.textContent = project || '—';
-    if (successStatus) {
-      successStatus.textContent = emailOnly
-        ? (messages.emailOnlyStatus || 'Emailed')
-        : (messages.successStatus || 'Received');
-    }
-    formSuccess.dataset.delivery = emailOnly ? 'email-only' : 'email-and-register';
+    if (successStatus) successStatus.textContent = messages.successStatus || 'Received';
+    formSuccess.dataset.delivery = 'email-and-register';
     setSubmissionStatus('');
     rfqForm.hidden = true;
     formSuccess.hidden = false;
@@ -324,6 +308,16 @@
     });
   }
 
+  function fetchWithTimeout(url, options) {
+    if (typeof AbortController !== 'function') return fetch(url, options).then(receiveResponse);
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 20000);
+    return fetch(url, { ...options, signal: controller.signal }).then(
+      (response) => receiveResponse(response).finally(() => window.clearTimeout(timer)),
+      (error) => { window.clearTimeout(timer); throw error; },
+    );
+  }
+
   rfqForm.addEventListener('submit', (event) => {
     event.preventDefault();
     if (rfqForm.getAttribute('aria-busy') === 'true') return;
@@ -345,7 +339,7 @@
 
     // Honeypot: silently accept bots without sending email or registering an inquiry.
     if (honey) {
-      showSuccess(name, project, false);
+      showSuccess(name, project);
       return;
     }
 
@@ -357,7 +351,7 @@
       _subject: `网站询盘 · ${name}`,
     };
     const registerPayload = {
-      source: SITE_ID,
+      source: INQUIRY_SOURCE,
       name,
       email,
       company,
@@ -370,45 +364,31 @@
     setSubmissionStatus(messages.sending || 'Sending your inquiry…', 'sending');
     setSubmitting(true);
 
-    const emailRequest = fetch(`${FORM_SUBMIT_ENDPOINT}${encodeURIComponent(MY_EMAIL)}`, {
+    const emailRequest = fetchWithTimeout(`${FORM_SUBMIT_ENDPOINT}${encodeURIComponent(MY_EMAIL)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(emailPayload),
-    }).then(receiveResponse).catch(() => ({ ok: false, status: 0 }));
+    }).catch(() => ({ ok: false, status: 0 }));
 
-    const registerRequest = CLASS_SOURCE_READY
-      ? fetch(ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(registerPayload),
-        }).then(receiveResponse).catch(() => ({ ok: false, status: 0 }))
-      : Promise.resolve({ ok: false, status: 0, skipped: true });
+    const registerRequest = fetchWithTimeout(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(registerPayload),
+    }).catch(() => ({ ok: false, status: 0 }));
 
     Promise.all([emailRequest, registerRequest]).then(([emailResult, registerResult]) => {
-      if (CLASS_SOURCE_READY) {
-        if (emailResult.ok && registerResult.ok) {
-          showSuccess(name, project, false);
-          return;
-        }
-        setSubmitting(false);
-        if (!emailResult.ok && registerResult.ok) {
-          setSubmissionStatus(messages.emailFailed || messages.sendFailed || 'We could not send the email notification. Please try again.', 'error');
-        } else if (emailResult.ok && !registerResult.ok) {
-          setSubmissionStatus(messages.registerFailed || messages.sendFailed || 'We could not record your inquiry. Please try again.', 'error');
-        } else {
-          setSubmissionStatus(messages.sendFailed || 'We could not send your inquiry. Please try again.', 'error');
-        }
-        return;
-      }
-
-      // SITE_ID is not assigned yet: do not send an unattributed class record.
-      // Email delivery remains usable; the visitor is told that email is the only channel used.
-      if (emailResult.ok) {
-        showSuccess(name, project, true);
+      if (emailResult.ok && registerResult.ok) {
+        showSuccess(name, project);
         return;
       }
       setSubmitting(false);
-      setSubmissionStatus(messages.emailFailed || messages.sendFailed || 'We could not send your inquiry. Please try again.', 'error');
+      if (!emailResult.ok && registerResult.ok) {
+        setSubmissionStatus(messages.emailFailed || messages.sendFailed || 'We could not send the email notification. Please try again.', 'error');
+      } else if (emailResult.ok && !registerResult.ok) {
+        setSubmissionStatus(messages.registerFailed || messages.sendFailed || 'We could not record your inquiry. Please try again.', 'error');
+      } else {
+        setSubmissionStatus(messages.sendFailed || 'We could not send your inquiry. Please try again.', 'error');
+      }
     }).catch(() => {
       setSubmitting(false);
       setSubmissionStatus(messages.sendFailed || 'We could not send your inquiry. Please try again.', 'error');

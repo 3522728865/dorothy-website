@@ -12,6 +12,10 @@
   const MY_EMAIL = '3522728865@qq.com';
   const ENDPOINT = 'https://inquiry-proxy.cpu152650311.workers.dev/inquiry';
   const FORM_SUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/';
+  // Some networks block *.workers.dev at DNS/SNI level. If the direct class
+  // register request cannot connect, retry once through this POST-capable relay.
+  const CLASS_RELAY_BASE = 'https://api.cors.syrins.tech/?url=';
+  const CLASS_DIRECT_TIMEOUT_MS = 4000;
 
   const doc = document;
   const header = doc.getElementById('siteHeader');
@@ -254,12 +258,12 @@
     }
   }
 
-  function showSuccess(name, project) {
+  function showSuccess(name, project, delivery = 'email-and-register') {
     if (successTitle) successTitle.textContent = messages.successTitle || successTitle.textContent;
     if (successName) successName.textContent = name || '—';
     if (successProject) successProject.textContent = project || '—';
     if (successStatus) successStatus.textContent = messages.successStatus || 'Received';
-    formSuccess.dataset.delivery = 'email-and-register';
+    formSuccess.dataset.delivery = delivery;
     setSubmissionStatus('');
     rfqForm.hidden = true;
     formSuccess.hidden = false;
@@ -308,14 +312,32 @@
     });
   }
 
-  function fetchWithTimeout(url, options) {
+  function fetchWithTimeout(url, options, timeoutMs = 20000) {
     if (typeof AbortController !== 'function') return fetch(url, options).then(receiveResponse);
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 20000);
+    const timer = window.setTimeout(() => controller.abort(), timeoutMs);
     return fetch(url, { ...options, signal: controller.signal }).then(
       (response) => receiveResponse(response).finally(() => window.clearTimeout(timer)),
       (error) => { window.clearTimeout(timer); throw error; },
     );
+  }
+
+  function sendRegistration(payload) {
+    const options = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+    };
+    return fetchWithTimeout(ENDPOINT, options, CLASS_DIRECT_TIMEOUT_MS)
+      .catch(() => ({ ok: false, status: 0, networkError: true }))
+      .then((directResult) => {
+        if (directResult.ok) return { ...directResult, via: 'direct' };
+        if (!directResult.networkError) return { ...directResult, via: 'none' };
+        // Direct connection was blocked/timed out: retry via the POST relay.
+        return fetchWithTimeout(`${CLASS_RELAY_BASE}${encodeURIComponent(ENDPOINT)}`, options, 20000)
+          .catch(() => ({ ok: false, status: 0, networkError: true }))
+          .then((relayResult) => ({ ...relayResult, via: relayResult.ok ? 'relay' : 'none' }));
+      });
   }
 
   rfqForm.addEventListener('submit', (event) => {
@@ -370,15 +392,11 @@
       body: JSON.stringify(emailPayload),
     }).catch(() => ({ ok: false, status: 0 }));
 
-    const registerRequest = fetchWithTimeout(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(registerPayload),
-    }).catch(() => ({ ok: false, status: 0 }));
+    const registerRequest = sendRegistration(registerPayload);
 
     Promise.all([emailRequest, registerRequest]).then(([emailResult, registerResult]) => {
       if (emailResult.ok && registerResult.ok) {
-        showSuccess(name, project);
+        showSuccess(name, project, registerResult.via === 'relay' ? 'email-and-register-relay' : 'email-and-register');
         return;
       }
       setSubmitting(false);

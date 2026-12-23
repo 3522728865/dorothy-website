@@ -92,9 +92,9 @@
         <div class="rfq-card reveal">
           <div class="form-head">
             <div><span class="mono-label">プロジェクト概要 / RFQフォーム</span><h2>次の基板について教えてください</h2></div>
-            <span class="demo-stamp">ローカルデモ</span>
+            <span class="form-stamp">お問い合わせフォーム</span>
           </div>
-          <form id="rfqForm" class="rfq-form" novalidate data-messages='{"requiredName":"お名前をご入力ください。","shortName":"2文字以上でご入力ください。","requiredEmail":"メールアドレスをご入力ください。","invalidEmail":"有効なメールアドレスをご入力ください（例：name@company.com）。","requiredProject":"プロジェクト分野を選択してください。","requiredMessage":"ご要望をご入力ください。","shortMessage":"層数や数量など、もう少し詳しくご記入ください（8文字以上）。","savedTitle":"概要をこの端末に保存しました。","unsavedTitle":"概要をこのページに用意しました。","savedStatus":"保存済み · この端末のみ","unsavedStatus":"未保存 · このページのみ"}'>
+          <form id="rfqForm" class="rfq-form" novalidate data-messages='{"requiredName":"お名前をご入力ください。","shortName":"2文字以上でご入力ください。","requiredEmail":"メールアドレスをご入力ください。","invalidEmail":"有効なメールアドレスをご入力ください（例：name@company.com）。","requiredProject":"プロジェクト分野を選択してください。","requiredMessage":"ご要望をご入力ください。","shortMessage":"層数や数量など、もう少し詳しくご記入ください（8文字以上）。","sending":"お問い合わせを送信中…","successTitle":"ありがとうございます。お問い合わせを受け付けました。","emailOnlySuccess":"ありがとうございます。お問い合わせを担当チームへメールで送信しました。","emailOnlyDesc":"ご要望を担当チームへメールで送信しました。ご入力のメールアドレス宛にご連絡します。","successStatus":"受付済み","emailOnlyStatus":"メール送信済み","emailFailed":"メール通知を送信できませんでした。もう一度お試しください。","registerFailed":"お問い合わせを登録できませんでした。もう一度お試しください。","sendFailed":"お問い合わせを送信できませんでした。通信状況をご確認のうえ、もう一度お試しください。","notConfigured":"お問い合わせ機能は準備中です。しばらくしてからもう一度お試しください。"}'>
             <div class="form-row">
               <div class="field">
                 <label for="rfq-name">お名前 <span class="req" aria-hidden="true">*</span></label>
@@ -132,25 +132,27 @@
               <textarea id="rfq-message" name="message" rows="4" placeholder="例：12層の産業制御ボード、500枚、SMT、検査、コーティングまで希望…" required minlength="8" aria-describedby="rfq-message-error"></textarea>
               <p class="field-error" id="rfq-message-error" aria-live="polite"></p>
             </div>
+            <input class="inquiry-honey" id="rfq-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="form-submit-row">
               <button class="btn btn-primary btn-submit" type="submit">
                 <span>概要を送信</span>
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
               </button>
-              <p class="form-disclaimer">ローカルデモ：入力内容はこのブラウザ内にのみ保存され、サーバーには送信されません。</p>
+              <p class="form-disclaimer">入力内容は担当チームへメールで送信され、お問い合わせ記録に登録されます。ご回答のみに使用します。</p>
             </div>
+            <p class="form-status" id="inq-status" role="status" aria-live="polite"></p>
           </form>
           <div class="form-success" id="formSuccess" role="status" aria-live="polite" hidden>
             <div class="success-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
-            <span class="mono-label">ローカルデモ / 保存完了</span>
-            <h2 id="success-title" tabindex="-1">概要をこの端末に保存しました。</h2>
-            <p>これはフロントエンドのデモです。データはどのサーバーにも送信されていません。本番ではメール、CRM、オンライン見積システムへ連携できます。</p>
+            <span class="mono-label">お問い合わせ受付 / ありがとうございます</span>
+            <h2 id="success-title" tabindex="-1">ありがとうございます。お問い合わせを受け付けました。</h2>
+            <p id="successDesc">ご要望をプロジェクトチームへ送信し、お問い合わせ記録に登録しました。ご入力のメールアドレス宛にご連絡します。</p>
             <dl class="success-summary">
               <div><dt>ご担当者</dt><dd id="successName">—</dd></div>
               <div><dt>プロジェクト分野</dt><dd id="successProject">—</dd></div>
-              <div><dt>保存状況</dt><dd>このブラウザに保存済み</dd></div>
+              <div><dt>送信状況</dt><dd id="successStatus">受付済み</dd></div>
             </dl>
-            <button class="btn btn-ghost" id="resetForm" type="button">別の概要を入力 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            <button class="btn btn-ghost" id="resetForm" type="button">別のお問い合わせを送信 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
           </div>
         </div>
       </div>
@@ -194,8 +196,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Dorothy · Precision Grid コンセプト</span>
-        <span>教学用デモ · 画像・データ：提供素材パック</span>
+        <span>© 2026 Dorothy · PCB / PCBA 製造</span>
         <a class="back-top" href="#top">ページ上部へ <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
       </div>
     </div>

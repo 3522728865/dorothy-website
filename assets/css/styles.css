@@ -2401,7 +2401,7 @@ img {
   letter-spacing: -.025em;
 }
 
-.demo-stamp {
+.form-stamp {
   display: inline-flex;
   align-items: center;
   flex: none;
@@ -2578,6 +2578,49 @@ img {
   font-size: 12px;
   font-weight: 450;
   line-height: 1.58;
+}
+
+.inquiry-honey {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn-submit:disabled {
+  opacity: .68;
+  cursor: progress;
+  transform: none;
+}
+
+.form-status {
+  margin-top: 13px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--pine);
+  background: rgba(12, 77, 67, .07);
+  color: #2D463D;
+  font-size: 13.5px;
+  font-weight: 550;
+  line-height: 1.55;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status[data-state="sending"] {
+  border-left-color: var(--amber);
+  background: rgba(242, 138, 40, .09);
+  color: #61421D;
+}
+
+.form-status[data-state="error"] {
+  border-left-color: #A9441A;
+  background: #FFF3EB;
+  color: #8F3412;
 }
 
 .form-success {
@@ -4636,7 +4679,7 @@ img {
     font-size: 24px;
   }
 
-  .demo-stamp {
+  .form-stamp {
     height: 25px;
     font-size: 9.5px;
   }

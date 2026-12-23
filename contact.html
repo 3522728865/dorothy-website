@@ -92,9 +92,9 @@
         <div class="rfq-card reveal">
           <div class="form-head">
             <div><span class="mono-label">PROJECT BRIEF / RFQ FORM</span><h2>Tell us about your next board</h2></div>
-            <span class="demo-stamp">LOCAL DEMO</span>
+            <span class="form-stamp">INQUIRY FORM</span>
           </div>
-          <form id="rfqForm" class="rfq-form" novalidate data-messages='{"requiredName":"Please enter your name.","shortName":"Please use at least 2 characters.","requiredEmail":"Please enter your email address.","invalidEmail":"Enter a valid email, e.g. name@company.com.","requiredProject":"Please select a project focus.","requiredMessage":"Please describe your project.","shortMessage":"Please add a little more detail (at least 8 characters).","savedTitle":"Your brief is saved on this device.","unsavedTitle":"Your brief is ready on this page.","savedStatus":"Saved · this device only","unsavedStatus":"Not saved · this page only"}'>
+          <form id="rfqForm" class="rfq-form" novalidate data-messages='{"requiredName":"Please enter your name.","shortName":"Please use at least 2 characters.","requiredEmail":"Please enter your email address.","invalidEmail":"Enter a valid email, e.g. name@company.com.","requiredProject":"Please select a project focus.","requiredMessage":"Please describe your project.","shortMessage":"Please add a little more detail (at least 8 characters).","sending":"Sending your inquiry…","successTitle":"Thank you — your inquiry has been received.","emailOnlySuccess":"Thank you — your inquiry has been emailed to our team.","emailOnlyDesc":"Your brief has been emailed to our project team. We will use the email address you provided to respond.","successStatus":"Received","emailOnlyStatus":"Emailed","emailFailed":"We could not send the email notification. Please try again.","registerFailed":"We could not record your inquiry. Please try again.","sendFailed":"We could not send your inquiry. Please check your connection and try again.","notConfigured":"The inquiry service is not ready yet. Please try again later."}'>
             <div class="form-row">
               <div class="field">
                 <label for="rfq-name">Name <span class="req" aria-hidden="true">*</span></label>
@@ -132,23 +132,25 @@
               <textarea id="rfq-message" name="message" rows="4" placeholder="e.g. 12-layer industrial control board, 500 pcs, SMT, testing and conformal coating..." required minlength="8" aria-describedby="rfq-message-error"></textarea>
               <p class="field-error" id="rfq-message-error" aria-live="polite"></p>
             </div>
+            <input class="inquiry-honey" id="rfq-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="form-submit-row">
               <button class="btn btn-primary btn-submit" type="submit">
                 <span>Submit brief</span>
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
               </button>
-              <p class="form-disclaimer">Local demo: your brief stays in this browser. Nothing is sent to a server.</p>
+              <p class="form-disclaimer">Your details are emailed to our project team and recorded in our inquiry register. We use them only to respond.</p>
             </div>
+            <p class="form-status" id="inq-status" role="status" aria-live="polite"></p>
           </form>
           <div class="form-success" id="formSuccess" role="status" aria-live="polite" hidden>
             <div class="success-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
-            <span class="mono-label">LOCAL DEMO / REQUEST SAVED</span>
-            <h2 id="success-title" tabindex="-1">Your brief is saved on this device.</h2>
-            <p>This is a front-end demo — no data was sent to any server. In production, this hand-off can connect to email, a CRM or an online quoting system.</p>
+            <span class="mono-label">INQUIRY RECEIVED / THANK YOU</span>
+            <h2 id="success-title" tabindex="-1">Thank you — your inquiry has been received.</h2>
+            <p id="successDesc">Your brief has been sent to our project team and recorded for follow-up. We will use the email address you provided to respond.</p>
             <dl class="success-summary">
               <div><dt>Contact</dt><dd id="successName">—</dd></div>
               <div><dt>Project focus</dt><dd id="successProject">—</dd></div>
-              <div><dt>Status</dt><dd>Saved to this browser</dd></div>
+              <div><dt>Delivery status</dt><dd id="successStatus">Received</dd></div>
             </dl>
             <button class="btn btn-ghost" id="resetForm" type="button">Submit another brief <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
           </div>
@@ -194,8 +196,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Dorothy · Precision Grid concept</span>
-        <span>Teaching demo · Images and data: supplied material pack</span>
+        <span>© 2026 Dorothy · PCB / PCBA manufacturing</span>
         <a class="back-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
       </div>
     </div>

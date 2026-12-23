@@ -92,9 +92,9 @@
         <div class="rfq-card reveal">
           <div class="form-head">
             <div><span class="mono-label">BRIEF DE PROYECTO / FORMULARIO RFQ</span><h2>Cuéntenos sobre su próxima placa</h2></div>
-            <span class="demo-stamp">DEMO LOCAL</span>
+            <span class="form-stamp">FORMULARIO DE CONSULTA</span>
           </div>
-          <form id="rfqForm" class="rfq-form" novalidate data-messages='{"requiredName":"Introduzca su nombre.","shortName":"Use al menos 2 caracteres.","requiredEmail":"Introduzca su correo electrónico.","invalidEmail":"Introduzca un correo válido, p. ej. name@company.com.","requiredProject":"Seleccione un enfoque de proyecto.","requiredMessage":"Describa su proyecto.","shortMessage":"Añada un poco más de detalle (al menos 8 caracteres).","savedTitle":"Su brief se guardó en este dispositivo.","unsavedTitle":"Su brief está listo en esta página.","savedStatus":"Guardado · solo en este dispositivo","unsavedStatus":"No guardado · solo en esta página"}'>
+          <form id="rfqForm" class="rfq-form" novalidate data-messages='{"requiredName":"Introduzca su nombre.","shortName":"Use al menos 2 caracteres.","requiredEmail":"Introduzca su correo electrónico.","invalidEmail":"Introduzca un correo válido, p. ej. name@company.com.","requiredProject":"Seleccione un enfoque de proyecto.","requiredMessage":"Describa su proyecto.","shortMessage":"Añada un poco más de detalle (al menos 8 caracteres).","sending":"Enviando su consulta…","successTitle":"Gracias — hemos recibido su consulta.","emailOnlySuccess":"Gracias — su consulta se envió por correo a nuestro equipo.","emailOnlyDesc":"Su solicitud se envió por correo al equipo del proyecto. Le responderemos al correo indicado.","successStatus":"Recibida","emailOnlyStatus":"Enviada por correo","emailFailed":"No se pudo enviar la notificación por correo. Inténtelo de nuevo.","registerFailed":"No se pudo registrar su consulta. Inténtelo de nuevo.","sendFailed":"No se pudo enviar su consulta. Compruebe la conexión e inténtelo de nuevo.","notConfigured":"El servicio de consultas aún no está disponible. Inténtelo más tarde."}'>
             <div class="form-row">
               <div class="field">
                 <label for="rfq-name">Nombre <span class="req" aria-hidden="true">*</span></label>
@@ -132,25 +132,27 @@
               <textarea id="rfq-message" name="message" rows="4" placeholder="p. ej. placa de control industrial de 12 capas, 500 uds., SMT, pruebas y recubrimiento conformal..." required minlength="8" aria-describedby="rfq-message-error"></textarea>
               <p class="field-error" id="rfq-message-error" aria-live="polite"></p>
             </div>
+            <input class="inquiry-honey" id="rfq-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="form-submit-row">
               <button class="btn btn-primary btn-submit" type="submit">
                 <span>Enviar brief</span>
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
               </button>
-              <p class="form-disclaimer">Demo local: su brief permanece en este navegador. No se envía nada a ningún servidor.</p>
+              <p class="form-disclaimer">Sus datos se envían por correo al equipo del proyecto y se registran para responder a su consulta.</p>
             </div>
+            <p class="form-status" id="inq-status" role="status" aria-live="polite"></p>
           </form>
           <div class="form-success" id="formSuccess" role="status" aria-live="polite" hidden>
             <div class="success-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
-            <span class="mono-label">DEMO LOCAL / SOLICITUD GUARDADA</span>
-            <h2 id="success-title" tabindex="-1">Su brief se guardó en este dispositivo.</h2>
-            <p>Esta es una demo de front-end: no se enviaron datos a ningún servidor. En producción, este paso puede conectarse a correo, un CRM o un sistema de cotización en línea.</p>
+            <span class="mono-label">CONSULTA RECIBIDA / GRACIAS</span>
+            <h2 id="success-title" tabindex="-1">Gracias — hemos recibido su consulta.</h2>
+            <p id="successDesc">Su solicitud se envió al equipo del proyecto y quedó registrada para su seguimiento. Le responderemos al correo indicado.</p>
             <dl class="success-summary">
               <div><dt>Contacto</dt><dd id="successName">—</dd></div>
               <div><dt>Enfoque del proyecto</dt><dd id="successProject">—</dd></div>
-              <div><dt>Estado</dt><dd>Guardado en este navegador</dd></div>
+              <div><dt>Estado de envío</dt><dd id="successStatus">Recibida</dd></div>
             </dl>
-            <button class="btn btn-ghost" id="resetForm" type="button">Enviar otro brief <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            <button class="btn btn-ghost" id="resetForm" type="button">Enviar otra consulta <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
           </div>
         </div>
       </div>
@@ -194,8 +196,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Dorothy · concepto Precision Grid</span>
-        <span>Demo didáctica · Imágenes y datos: paquete de material suministrado</span>
+        <span>© 2026 Dorothy · Fabricación de PCB / PCBA</span>
         <a class="back-top" href="#top">Volver arriba <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
       </div>
     </div>

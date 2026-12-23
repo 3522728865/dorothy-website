@@ -92,9 +92,9 @@
         <div class="rfq-card reveal">
           <div class="form-head">
             <div><span class="mono-label">项目需求单 / RFQ FORM</span><h2>告诉我们你的下一块板</h2></div>
-            <span class="demo-stamp">本地演示</span>
+            <span class="form-stamp">询盘表单</span>
           </div>
-          <form id="rfqForm" class="rfq-form" novalidate data-messages='{"requiredName":"请填写你的称呼，方便我们回访。","shortName":"请填写至少 2 个字符的称呼。","requiredEmail":"请填写邮箱地址。","invalidEmail":"请输入有效的邮箱地址，例如 name@company.com。","requiredProject":"请选择一个项目方向。","requiredMessage":"请描述你的项目需求。","shortMessage":"请再具体一点（至少 8 个字符），例如层数、数量与工艺。","savedTitle":"需求单已记录在本机。","unsavedTitle":"需求单已在当前页面生成。","savedStatus":"已保存 · 仅本机","unsavedStatus":"未保存 · 仅本次页面"}'>
+          <form id="rfqForm" class="rfq-form" novalidate data-messages='{"requiredName":"请填写你的称呼，方便我们回访。","shortName":"请填写至少 2 个字符的称呼。","requiredEmail":"请填写邮箱地址。","invalidEmail":"请输入有效的邮箱地址，例如 name@company.com。","requiredProject":"请选择一个项目方向。","requiredMessage":"请描述你的项目需求。","shortMessage":"请再具体一点（至少 8 个字符），例如层数、数量与工艺。","sending":"正在发送询盘…","successTitle":"谢谢——你的询盘已收到。","emailOnlySuccess":"谢谢——你的询盘已通过邮件发送给项目团队。","emailOnlyDesc":"你的需求已通过邮件发送给项目团队，我们会通过你留下的邮箱与你联系。","successStatus":"已收到","emailOnlyStatus":"已发送邮件","emailFailed":"邮件通知发送失败，请稍后重试。","registerFailed":"询盘登记失败，请稍后重试。","sendFailed":"询盘发送失败，请检查网络后重试。","notConfigured":"询盘服务尚未配置完成，请稍后再试。"}'>
             <div class="form-row">
               <div class="field">
                 <label for="rfq-name">姓名 <span class="req" aria-hidden="true">*</span></label>
@@ -132,25 +132,27 @@
               <textarea id="rfq-message" name="message" rows="4" placeholder="例如：12 层工控主板，预计 500 片，需要 SMT、测试与三防漆……" required minlength="8" aria-describedby="rfq-message-error"></textarea>
               <p class="field-error" id="rfq-message-error" aria-live="polite"></p>
             </div>
+            <input class="inquiry-honey" id="rfq-honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="form-submit-row">
               <button class="btn btn-primary btn-submit" type="submit">
                 <span>提交需求单</span>
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
               </button>
-              <p class="form-disclaimer">本地演示：提交只保存在当前浏览器，不会发送到服务器。</p>
+              <p class="form-disclaimer">提交后会通过邮件发送给项目团队，并记入询盘登记，仅用于回复你的需求。</p>
             </div>
+            <p class="form-status" id="inq-status" role="status" aria-live="polite"></p>
           </form>
           <div class="form-success" id="formSuccess" role="status" aria-live="polite" hidden>
             <div class="success-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
-            <span class="mono-label">本地演示 / 需求已记录</span>
-            <h2 id="success-title" tabindex="-1">需求单已记录在本机。</h2>
-            <p>这是一次前端演示，没有向任何服务器发送数据。真正上线时，这里可以接入邮件、CRM 或在线询价系统。</p>
+            <span class="mono-label">询盘已收到 / 感谢联系</span>
+            <h2 id="success-title" tabindex="-1">谢谢——你的询盘已收到。</h2>
+            <p id="successDesc">你的需求已发送给项目团队并完成登记，我们会通过你留下的邮箱与你联系。</p>
             <dl class="success-summary">
               <div><dt>联系人</dt><dd id="successName">—</dd></div>
               <div><dt>项目方向</dt><dd id="successProject">—</dd></div>
-              <div><dt>记录状态</dt><dd>已保存到当前浏览器</dd></div>
+              <div><dt>发送状态</dt><dd id="successStatus">已收到</dd></div>
             </dl>
-            <button class="btn btn-ghost" id="resetForm" type="button">再填一份需求 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            <button class="btn btn-ghost" id="resetForm" type="button">再提交一份询盘 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
           </div>
         </div>
       </div>
@@ -194,8 +196,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 Dorothy · 精密图纸概念站</span>
-        <span>教学演示 · 图片与数据来自所提供的素材包</span>
+        <span>© 2026 Dorothy · PCB / PCBA 制造</span>
         <a class="back-top" href="#top">回到顶部 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
       </div>
     </div>

@@ -1,7 +1,18 @@
 /* Dorothy · Precision Grid — multi-page interactions
-   Shared by all English and Chinese pages. No dependencies. */
+   Shared by all four language versions. No dependencies. */
 (() => {
   'use strict';
+
+  /* ------------------------------------------------------------------
+     sxd25 inquiry delivery configuration
+     SITE_ID is assigned by the instructor: sxd25-01 … sxd25-12.
+     MY_EMAIL receives the email copy through FormSubmit.
+     ------------------------------------------------------------------ */
+  const SITE_ID = 'sxd25-XX';
+  const MY_EMAIL = '3522728865@qq.com';
+  const ENDPOINT = 'https://inquiry-proxy.cpu152650311.workers.dev/inquiry';
+  const FORM_SUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/';
+  const CLASS_SOURCE_READY = /^sxd25-(?:0[1-9]|1[0-2])$/.test(SITE_ID);
 
   const doc = document;
   const header = doc.getElementById('siteHeader');
@@ -158,7 +169,8 @@
   });
 
   /* ------------------------------------------------------------------
-     6. RFQ demo — only on contact.html
+     6. Inquiry delivery — only on contact.html
+     Email copy via FormSubmit + class inquiry register (source=SITE_ID).
      ------------------------------------------------------------------ */
   const rfqForm = doc.getElementById('rfqForm');
   const formSuccess = doc.getElementById('formSuccess');
@@ -173,9 +185,16 @@
 
   const resetFormButton = doc.getElementById('resetForm');
   const successTitle = doc.getElementById('success-title');
+  const successDesc = doc.getElementById('successDesc');
+  const successDescText = successDesc ? successDesc.textContent : '';
   const successName = doc.getElementById('successName');
   const successProject = doc.getElementById('successProject');
+  const successStatus = doc.getElementById('successStatus');
+  const inqStatus = doc.getElementById('inq-status');
   const projectSelect = doc.getElementById('rfq-project');
+  const submitButton = rfqForm.querySelector('button[type="submit"]');
+  const submitButtonLabel = submitButton ? submitButton.querySelector('span') : null;
+  const submitButtonLabelText = submitButtonLabel ? submitButtonLabel.textContent : '';
   const requiredFields = ['rfq-name', 'rfq-email', 'rfq-project', 'rfq-message']
     .map((id) => doc.getElementById(id))
     .filter(Boolean);
@@ -221,9 +240,54 @@
     doc.querySelectorAll('.field.is-updated').forEach((field) => field.classList.remove('is-updated'));
   }
 
+  function setSubmissionStatus(message, state) {
+    if (!inqStatus) return;
+    inqStatus.textContent = message || '';
+    if (state) inqStatus.dataset.state = state;
+    else delete inqStatus.dataset.state;
+  }
+
+  function setSubmitting(sending) {
+    rfqForm.setAttribute('aria-busy', sending ? 'true' : 'false');
+    if (submitButton) submitButton.disabled = sending;
+    if (submitButtonLabel) {
+      submitButtonLabel.textContent = sending
+        ? (messages.sending || 'Sending your inquiry…')
+        : submitButtonLabelText;
+    }
+  }
+
+  function showSuccess(name, project, emailOnly) {
+    if (successTitle) {
+      successTitle.textContent = emailOnly
+        ? (messages.emailOnlySuccess || successTitle.textContent)
+        : (messages.successTitle || successTitle.textContent);
+    }
+    if (successDesc) {
+      successDesc.textContent = emailOnly
+        ? (messages.emailOnlyDesc || successDescText)
+        : successDescText;
+    }
+    if (successName) successName.textContent = name || '—';
+    if (successProject) successProject.textContent = project || '—';
+    if (successStatus) {
+      successStatus.textContent = emailOnly
+        ? (messages.emailOnlyStatus || 'Emailed')
+        : (messages.successStatus || 'Received');
+    }
+    formSuccess.dataset.delivery = emailOnly ? 'email-only' : 'email-and-register';
+    setSubmissionStatus('');
+    rfqForm.hidden = true;
+    formSuccess.hidden = false;
+    if (successTitle) successTitle.focus({ preventScroll: true });
+  }
+
   function showFormAgain() {
     rfqForm.reset();
     clearAllErrors();
+    setSubmissionStatus('');
+    setSubmitting(false);
+    delete formSuccess.dataset.delivery;
     formSuccess.hidden = true;
     rfqForm.hidden = false;
     const firstField = doc.getElementById('rfq-name');
@@ -253,37 +317,102 @@
     }
   }
 
+  function receiveResponse(response) {
+    return response.json().catch(() => null).then((data) => {
+      const accepted = data && (data.success === true || data.success === 1 || String(data.success).toLowerCase() === 'true');
+      return { ok: Boolean(response.ok && accepted), status: response.status };
+    });
+  }
+
   rfqForm.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (rfqForm.getAttribute('aria-busy') === 'true') return;
     const invalidFields = requiredFields.filter((field) => !validateField(field));
     if (invalidFields.length) {
+      setSubmissionStatus('');
       invalidFields[0].focus({ preventScroll: true });
       return;
     }
 
-    const name = doc.getElementById('rfq-name').value.trim();
-    const email = doc.getElementById('rfq-email').value.trim();
-    const company = doc.getElementById('rfq-company').value.trim();
-    const project = projectSelect.value;
-    const message = doc.getElementById('rfq-message').value.trim();
-    const payload = { name, email, company, project, message, language: doc.documentElement.lang, savedAt: new Date().toISOString() };
-    let stored = false;
-    try {
-      window.localStorage.setItem('dorothy-demo-rfq', JSON.stringify(payload));
-      stored = true;
-    } catch (error) {
-      stored = false;
+    const formData = new FormData(rfqForm);
+    const name = String(formData.get('name') || '').trim();
+    const email = String(formData.get('email') || '').trim();
+    const company = String(formData.get('company') || '').trim();
+    const project = String(formData.get('project') || '').trim();
+    const rawMessage = String(formData.get('message') || '').trim();
+    const honey = String(formData.get('_honey') || '').trim();
+    const message = project ? `${rawMessage}\n\nProject focus: ${project}` : rawMessage;
+
+    // Honeypot: silently accept bots without sending email or registering an inquiry.
+    if (honey) {
+      showSuccess(name, project, false);
+      return;
     }
 
-    if (successTitle) successTitle.textContent = stored ? (messages.savedTitle || successTitle.textContent) : (messages.unsavedTitle || successTitle.textContent);
-    if (successName) successName.textContent = name || '—';
-    if (successProject) successProject.textContent = project || '—';
-    const storageValue = formSuccess.querySelector('.success-summary > div:last-child dd');
-    if (storageValue) storageValue.textContent = stored ? (messages.savedStatus || 'Saved locally') : (messages.unsavedStatus || 'Not saved');
+    const emailPayload = {
+      name,
+      email,
+      company,
+      message,
+      _subject: `网站询盘 · ${name}`,
+    };
+    const registerPayload = {
+      source: SITE_ID,
+      name,
+      email,
+      company,
+      message,
+      site_url: window.location.origin,
+      page: window.location.pathname,
+      _honey: honey,
+    };
 
-    rfqForm.hidden = true;
-    formSuccess.hidden = false;
-    if (successTitle) successTitle.focus({ preventScroll: true });
+    setSubmissionStatus(messages.sending || 'Sending your inquiry…', 'sending');
+    setSubmitting(true);
+
+    const emailRequest = fetch(`${FORM_SUBMIT_ENDPOINT}${encodeURIComponent(MY_EMAIL)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(emailPayload),
+    }).then(receiveResponse).catch(() => ({ ok: false, status: 0 }));
+
+    const registerRequest = CLASS_SOURCE_READY
+      ? fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(registerPayload),
+        }).then(receiveResponse).catch(() => ({ ok: false, status: 0 }))
+      : Promise.resolve({ ok: false, status: 0, skipped: true });
+
+    Promise.all([emailRequest, registerRequest]).then(([emailResult, registerResult]) => {
+      if (CLASS_SOURCE_READY) {
+        if (emailResult.ok && registerResult.ok) {
+          showSuccess(name, project, false);
+          return;
+        }
+        setSubmitting(false);
+        if (!emailResult.ok && registerResult.ok) {
+          setSubmissionStatus(messages.emailFailed || messages.sendFailed || 'We could not send the email notification. Please try again.', 'error');
+        } else if (emailResult.ok && !registerResult.ok) {
+          setSubmissionStatus(messages.registerFailed || messages.sendFailed || 'We could not record your inquiry. Please try again.', 'error');
+        } else {
+          setSubmissionStatus(messages.sendFailed || 'We could not send your inquiry. Please try again.', 'error');
+        }
+        return;
+      }
+
+      // SITE_ID is not assigned yet: do not send an unattributed class record.
+      // Email delivery remains usable; the visitor is told that email is the only channel used.
+      if (emailResult.ok) {
+        showSuccess(name, project, true);
+        return;
+      }
+      setSubmitting(false);
+      setSubmissionStatus(messages.emailFailed || messages.sendFailed || 'We could not send your inquiry. Please try again.', 'error');
+    }).catch(() => {
+      setSubmitting(false);
+      setSubmissionStatus(messages.sendFailed || 'We could not send your inquiry. Please try again.', 'error');
+    });
   });
 
   if (resetFormButton) resetFormButton.addEventListener('click', showFormAgain);

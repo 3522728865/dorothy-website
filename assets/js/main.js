@@ -5,10 +5,10 @@
 
   /* ------------------------------------------------------------------
      sxd25 inquiry delivery configuration
-     INQUIRY_SOURCE identifies the site owner in the class inquiry register.
+     SOURCE identifies the site owner in the class inquiry register (name only).
      MY_EMAIL receives the email copy through FormSubmit.
      ------------------------------------------------------------------ */
-  const INQUIRY_SOURCE = '王丹霞';
+  const SOURCE = '王丹霞';
   const MY_EMAIL = '3522728865@qq.com';
   const ENDPOINT = 'https://inquiry-proxy.cpu152650311.workers.dev/inquiry';
   const FORM_SUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/';
@@ -373,7 +373,7 @@
       _subject: `网站询盘 · ${name}`,
     };
     const registerPayload = {
-      source: INQUIRY_SOURCE,
+      source: SOURCE,
       name,
       email,
       company,

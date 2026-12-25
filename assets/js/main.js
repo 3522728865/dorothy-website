@@ -80,7 +80,7 @@
         setMenu(false, true);
       }
     });
-    const wideQuery = window.matchMedia('(min-width: 1261px)');
+    const wideQuery = window.matchMedia('(min-width: 1361px)');
     const closeOnWide = (event) => {
       if (event.matches) setMenu(false);
     };

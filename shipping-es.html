@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Envío y Plazos | Dorothy — Embalaje, plazos, flete y seguimiento</title>
+  <meta name="description" content="Cómo embala Dorothy sus PCB, cómo planifica los plazos de prototipo y producción, cómo cotiza el flete en términos EXW o FOB y cómo compartimos el seguimiento. El plazo y el flete finales están sujetos a la cotización.">
+  <meta name="theme-color" content="#0C4D43">
+  <link rel="icon" href="assets/img/dorothy-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/resources.css">
+  <link rel="stylesheet" href="assets/css/service-pages.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top" data-page="shipping" data-lang="es" data-expanded-nav="true">
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-hdi" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+    <symbol id="i-thermal" viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 9-12h-6l1-8Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11Z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+  </svg>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.1 7.7 7.5 9.5 4.4-1.8 7.5-5 7.5-9.5V6L12 3Z"/><path d="m8.6 12 2.3 2.3 4.5-4.7"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2c3.2 3.5 5.6 6.5 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-3.1 2.4-6.1 5.6-9.6Z"/><path d="M8.9 13.6c.5 1.5 1.7 2.4 3.2 2.4"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9M7.7 5.2l8.6 4.6"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.8 12.3V4.5h7.7l8.7 8.7-7.7 7.7-8.7-8.6Z"/><circle cx="8" cy="8.1" r="1.1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2v5.2l3.4 2"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.8 6.5h11v9.8h-11zM13.8 9.5h3.4l3 3.2v3.6h-6.4z"/><circle cx="7" cy="18" r="1.9"/><circle cx="17" cy="18" r="1.9"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="m21 3-7.3 18-3.2-7.5L3 10.3 21 3Z"/><path d="m10.5 13.5 4.2-4.2"/></symbol>
+    <symbol id="i-ship" viewBox="0 0 24 24"><path d="M4 15.5h16l-2.2 4.5H6.2L4 15.5Z"/><path d="M6.5 15.5V8.8h11v6.7M12 4v11.5M8.5 18.2c1.1 1 2.3 1 3.5 0 1.1 1 2.3 1 3.5 0 1.1 1 2.3 1 3.5 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.6"/><path d="m15.6 15.6 4.8 4.8"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h6.8l5.2 5.2v11.8H6z"/><path d="M12.8 3.5v5.2H18M9 13.2h6M9 16.4h6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7.2 8 5.9 8-5.9"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M3.5 12h17M12 3.3c2.4 2.4 3.7 5.4 3.7 8.7s-1.3 6.3-3.7 8.7c-2.4-2.4-3.7-5.4-3.7-8.7S9.6 5.7 12 3.3Z"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="wordmark" href="es/index.html" aria-label="Dorothy — inicio">
+        <img class="wordmark-mark" src="assets/img/dorothy-mark.svg" width="64" height="64" alt="">
+        <span class="wordmark-name">Dorothy<span class="wordmark-dot">.</span></span>
+        <span class="wordmark-meta">PCB / PCBA<br>SHENZHEN</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <a href="es/index.html">Inicio</a>
+<a href="es/capabilities.html">Capacidades</a>
+<a href="es/industries.html">Sectores</a>
+<a href="es/factory.html">Fábrica</a>
+<a href="es/quality.html">Calidad</a>
+<a href="es/contact.html">Contacto</a>
+<a href="faq-es.html">FAQ</a>
+<a href="how-it-works-es.html">Cómo funciona</a>
+<a href="shipping-es.html" class="is-active" aria-current="page">Envío y Plazos</a>
+<a href="quote-es.html">Cotización</a>
+      </nav>
+      <a class="btn btn-primary btn-small header-cta" href="es/contact.html">
+        <span>Reservar revisión DFM</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Elegir idioma">
+        <a href="shipping-zh.html" lang="zh-CN" hreflang="zh-CN" title="中文 (ZH)" aria-label="中文 (ZH)">中文 ZH</a>
+<a href="shipping-en.html" lang="en" hreflang="en" title="English (EN)" aria-label="English (EN)">EN</a>
+<a href="shipping-es.html" lang="es" hreflang="es" title="Español (ES)" aria-label="Español (ES)" aria-current="true">ES</a>
+<a href="shipping-ja.html" lang="ja" hreflang="ja" title="日本語 (JA)" aria-label="日本語 (JA)">JA</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menú de navegación" data-open-label="Abrir menú de navegación" data-close-label="Cerrar menú de navegación">
+        <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <nav aria-label="Navegación móvil">
+        <a href="es/index.html">Inicio <span>01</span></a>
+<a href="es/capabilities.html">Capacidades <span>02</span></a>
+<a href="es/industries.html">Sectores <span>03</span></a>
+<a href="es/factory.html">Fábrica <span>04</span></a>
+<a href="es/quality.html">Calidad <span>05</span></a>
+<a href="es/contact.html">Contacto <span>06</span></a>
+<a href="faq-es.html">FAQ <span>07</span></a>
+<a href="how-it-works-es.html">Cómo funciona <span>08</span></a>
+<a href="shipping-es.html" class="is-active" aria-current="page">Envío y Plazos <span>09</span></a>
+<a href="quote-es.html">Cotización <span>10</span></a>
+      </nav>
+      <a class="btn btn-primary mobile-nav-cta" href="es/contact.html">
+        <span>Reservar revisión DFM</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
+      <p class="mobile-nav-meta">Shenzhen · Fuyong / planta de 45,000 m²</p>
+    </div>
+  </header>
+  <main id="main">
+    <section class="resource-hero svc-hero svc-hero-shipping">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container svc-hero-grid">
+        <div class="svc-hero-copy">
+          <p class="resource-eyebrow">LOGÍSTICA / DE NUESTRA PLANTA A LA SUYA</p>
+          <h1>Envío y<br>Plazos</h1>
+          <p class="svc-hero-lead">Embalaje protector, plazos realistas y condiciones comerciales claras: los detalles prácticos de cada envío de Dorothy.</p>
+          <dl class="svc-hero-facts" aria-label="Envío y Plazos | Dorothy — Embalaje, plazos, flete y seguimiento"><div><dt>capítulos</dt><dd>04</dd></div><div><dt>términos comerciales</dt><dd>EXW · FOB</dd></div><div><dt>origen del envío</dt><dd>SHENZHEN</dd></div></dl>
+        </div>
+        <figure class="svc-hero-figure">
+          <div class="svc-hero-frame">
+            <span class="corner corner-tl" aria-hidden="true"></span>
+            <span class="corner corner-tr" aria-hidden="true"></span>
+            <span class="corner corner-bl" aria-hidden="true"></span>
+            <span class="corner corner-br" aria-hidden="true"></span>
+            <img src="assets/img/cap-highlayer.webp" width="801" height="565" fetchpriority="high" decoding="async" alt="Pila de placas PCB desnudas verdes multicapa con pads dorados, listas para embalar">
+              <span class="svc-hero-badge"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>EMBALAJE PARA EXPORTACIÓN</span></span>
+          </div>
+            <figcaption class="svc-figure-caption">
+              <span><i aria-hidden="true"></i>FIG. S1 / PILA DE PLACAS DESNUDA</span>
+              <span>FOTO REAL DEL PRODUCTO</span>
+            </figcaption>
+        </figure>
+      </div>
+    </section>
+    <nav class="ship-index" aria-label="Temas de envío y plazos">
+      <div class="container ship-index-inner">
+        <p class="ship-index-label">EN ESTA GUÍA / 04</p>
+        <ol class="ship-index-list">
+          <li>
+            <a class="ship-index-link" href="#packaging">
+              <span class="ship-index-no" aria-hidden="true">01</span>
+              <span><strong>Embalaje del producto</strong><small>Protección ESD, antihumedad y frente a golpes</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="ship-index-link" href="#lead-time">
+              <span class="ship-index-no" aria-hidden="true">02</span>
+              <span><strong>Plazos de entrega</strong><small>Ventanas de planificación para prototipos y volumen</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="ship-index-link" href="#freight">
+              <span class="ship-index-no" aria-hidden="true">03</span>
+              <span><strong>Flete y términos comerciales</strong><small>EXW, FOB y flete cotizado</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="ship-index-link" href="#tracking">
+              <span class="ship-index-no" aria-hidden="true">04</span>
+              <span><strong>Seguimiento del envío</strong><small>Cómo seguir su pedido</small></span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </nav>
+    <section class="svc-section svc-packaging" id="packaging" aria-labelledby="packaging-title">
+      <div class="container">
+        <div class="svc-split svc-split-packaging">
+          <div class="svc-copy">
+        <header class="svc-section-head reveal">
+          <span class="svc-num" aria-hidden="true">01</span>
+          <div>
+            <p class="svc-kicker">EMBALAJE DEL PRODUCTO</p>
+            <h2 class="svc-h2" id="packaging-title">Protegido para<br>el trayecto.</h2>
+          </div>
+        </header>
+            <p class="svc-lead reveal">Las placas son piezas de precisión, no mercancía común. El embalaje estándar de exportación las protege de la electricidad estática, la humedad y los golpes, e identifica cada caja para facilitar la recepción.</p>
+            <ul class="pack-points">
+              <li class="pack-point reveal">
+                <span class="pack-point-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+                <div>
+                  <h3>Protección antiestática</h3>
+                  <p>Las PCB y los conjuntos se manipulan y embalan con materiales ESD para proteger pads expuestos, pistas y componentes.</p>
+                </div>
+              </li>
+              <li class="pack-point reveal">
+                <span class="pack-point-icon"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg></span>
+                <div>
+                  <h3>Barrera antihumedad</h3>
+                  <p>El embalaje estándar de exportación utiliza una bolsa de barrera de humedad con desecante e indicador de humedad para limitar la oxidación y el riesgo de delaminación durante el tránsito.</p>
+                </div>
+              </li>
+              <li class="pack-point reveal">
+                <span class="pack-point-icon"><svg class="icon" aria-hidden="true"><use href="#i-package"/></svg></span>
+                <div>
+                  <h3>Cajas con amortiguación</h3>
+                  <p>Las pilas se separan y acolchan; cajas rígidas limitan el movimiento y absorben los golpes de la manipulación y el transporte.</p>
+                </div>
+              </li>
+              <li class="pack-point reveal">
+                <span class="pack-point-icon"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></span>
+                <div>
+                  <h3>Verificado y etiquetado</h3>
+                  <p>OQC comprueba embalaje, etiquetas, cantidad y documentos. Las etiquetas de caja y las listas de embalaje identifican referencia, revisión, cantidad y pedido.</p>
+                </div>
+              </li>
+            </ul>
+            <p class="svc-note reveal"><strong>NOTA DE EMBALAJE</strong><span>El método final de embalaje y cualquier protección especial —como bandejas ESD o requisitos de empaque seco— se confirman en la cotización y la confirmación del pedido.</span></p>
+          </div>
+          <figure class="pack-figure reveal">
+            <div class="pack-figure-frame">
+              <span class="corner corner-tl" aria-hidden="true"></span>
+              <span class="corner corner-br" aria-hidden="true"></span>
+              <img src="assets/img/hero-board-1400.webp" width="1400" height="788" loading="lazy" decoding="async" alt="Una PCBA de control industrial INTERRA azul con disipador, conectores y densos componentes de montaje superficial">
+            </div>
+            <figcaption class="svc-figure-caption">
+              <span><i aria-hidden="true"></i>FIG. S2 / PCBA TERMINADA ANTES DE EMBALAR</span>
+              <span>FOTO REAL DEL PRODUCTO</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="svc-section svc-section-dark svc-leadtime" id="lead-time" aria-labelledby="leadtime-title">
+      <div class="svc-dark-grid" aria-hidden="true"></div>
+      <div class="container">
+        
+        <header class="svc-section-head reveal">
+          <span class="svc-num" aria-hidden="true">02</span>
+          <div>
+            <p class="svc-kicker">PLAZOS / REFERENCIA DE PLANIFICACIÓN</p>
+            <h2 class="svc-h2" id="leadtime-title">Dos rutas.<br>Una fecha cotizada.</h2>
+          </div>
+        </header>
+        <p class="svc-lead reveal">Los prototipos y la producción en serie siguen rutas distintas. Use las ventanas de abajo para una planificación inicial y tome como referencia la fecha indicada en su cotización.</p>
+        <div class="lead-grid">
+            <article class="lead-card reveal">
+              <div class="lead-card-top">
+                <span class="lead-card-tag">PROTOTIPO</span>
+                <span class="lead-card-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+              </div>
+              <h3 class="lead-card-name">Prototipo</h3>
+              <p class="lead-card-window"><strong>3–7</strong><span>días laborables</span></p>
+              <p class="lead-card-caption">Ventana típica de planificación*</p>
+              <p class="lead-card-desc">Para placas estándar, tras la revisión DFM y la confirmación del pedido. Ideal para validar el diseño y aprobar la primera pieza.</p>
+            </article>
+            <article class="lead-card reveal">
+              <div class="lead-card-top">
+                <span class="lead-card-tag">PRODUCCIÓN EN SERIE</span>
+                <span class="lead-card-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+              </div>
+              <h3 class="lead-card-name">Producción en serie</h3>
+              <p class="lead-card-window"><strong>12–20</strong><span>días laborables</span></p>
+              <p class="lead-card-caption">Ventana típica de planificación*</p>
+              <p class="lead-card-desc">Para producción repetitiva tras aprobar el prototipo y confirmar la orden de compra. Cantidad, número de capas, materiales y pruebas determinan el calendario.</p>
+            </article>
+        </div>
+        <div class="lead-factors reveal">
+          <p class="lead-factors-label">¿QUÉ PUEDE MODIFICAR LA FECHA?</p>
+          <ul><li>Complejidad del apilamiento</li><li>Disponibilidad de material</li><li>Acabado superficial</li><li>Cantidad y pruebas</li></ul>
+        </div>
+        <div class="lead-callout reveal">
+          <span class="lead-callout-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+          <div>
+            <p class="lead-callout-label">LA FECHA QUE CUENTA</p>
+            <p class="lead-callout-text">El plazo final está sujeto a la cotización.</p>
+            <p class="lead-callout-note">Las ventanas anteriores son orientativas y no constituyen un compromiso. Los días laborables excluyen fines de semana y festivos. Apilamientos complejos, materiales especiales, cobre pesado, control de impedancia o pruebas adicionales pueden requerir más tiempo. El plazo empieza a contar cuando los archivos, las especificaciones y la confirmación del pedido están completos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="svc-section svc-freight" id="freight" aria-labelledby="freight-title">
+      <div class="container">
+        
+        <header class="svc-section-head reveal">
+          <span class="svc-num" aria-hidden="true">03</span>
+          <div>
+            <p class="svc-kicker">FLETE Y TÉRMINOS COMERCIALES</p>
+            <h2 class="svc-h2" id="freight-title">Términos claros.<br>Sin sorpresas.</h2>
+          </div>
+        </header>
+        <p class="svc-lead reveal">Cotizamos y enviamos según los Incoterms acordados. EXW y FOB son los puntos de partida habituales; el lugar o puerto designado y el servicio elegido se indican en su cotización.</p>
+        <div class="freight-grid">
+            <article class="term-card reveal">
+              <div class="term-card-head">
+                <span class="term-code" aria-hidden="true">EXW</span>
+                <h3 class="term-name">En fábrica</h3>
+                <p class="term-place">Lugar designado: instalaciones de Dorothy en Shenzhen (según cotización).</p>
+              </div>
+              <dl class="term-rows"><div><dt>Entrega del vendedor</dt><dd>Las mercancías se ponen a disposición del comprador en el lugar designado, listas para su recogida.</dd></div><div><dt>A cargo del comprador</dt><dd>Despacho de exportación e importación, transporte principal, seguro (opcional), aranceles e impuestos, salvo que la cotización indique otra cosa.</dd></div><div><dt>Transmisión del riesgo</dt><dd>Cuando las mercancías se ponen a disposición del comprador en el lugar designado.</dd></div></dl>
+            </article>
+            <article class="term-card reveal">
+              <div class="term-card-head">
+                <span class="term-code" aria-hidden="true">FOB</span>
+                <h3 class="term-name">Franco a bordo</h3>
+                <p class="term-place">Puerto de embarque designado: el indicado en la cotización.</p>
+              </div>
+              <dl class="term-rows"><div><dt>Entrega del vendedor</dt><dd>Las mercancías se despachan de exportación y se colocan a bordo del buque en el puerto de embarque acordado.</dd></div><div><dt>A cargo del comprador</dt><dd>Transporte principal, seguro (opcional), despacho de importación, aranceles e impuestos.</dd></div><div><dt>Transmisión del riesgo</dt><dd>Cuando las mercancías están a bordo del buque en el puerto designado.</dd></div></dl>
+            </article>
+        </div>
+        <p class="term-note reveal">EXW y FOB se rigen por Incoterms® 2020. Si la cotización o el contrato indican otra cosa por escrito, prevalece ese documento.</p>
+        <div class="freight-callout reveal">
+          <div class="freight-callout-copy">
+            <p class="freight-callout-label">COTIZADO POR ENVÍO</p>
+            <h3 class="freight-callout-title">El flete está sujeto a la cotización.</h3>
+            <p class="freight-callout-desc">El flete se cotiza por envío. Depende del peso real o volumétrico, las dimensiones de las cajas, el destino, el nivel de servicio y los recargos del transportista; no está incluido salvo que la cotización lo indique.</p>
+            <p class="freight-callout-extra">Se pueden organizar mensajería express, carga aérea y carga marítima. Otros Incoterms, como FCA, CIF o DDP, o el transporte contratado por el comprador se pueden revisar y confirmar por escrito.</p>
+            <ul class="freight-modes"><li><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg><span>MENSAJERÍA EXPRESS</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg><span>CARGA AÉREA</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-ship"/></svg><span>CARGA MARÍTIMA</span></li></ul>
+          </div>
+          <div class="freight-callout-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></div>
+        </div>
+      </div>
+    </section>
+    <section class="svc-section svc-tracking" id="tracking" aria-labelledby="tracking-title">
+      <div class="container">
+        <div class="tracking-grid">
+          <div class="tracking-copy">
+            
+        <header class="svc-section-head reveal">
+          <span class="svc-num" aria-hidden="true">04</span>
+          <div>
+            <p class="svc-kicker">SEGUIMIENTO DEL ENVÍO</p>
+            <h2 class="svc-h2" id="tracking-title">Siga cada<br>tramo del trayecto.</h2>
+          </div>
+        </header>
+            <p class="svc-lead reveal">Cada envío sale con un registro rastreable del transportista. Así puede seguir su pedido desde la salida hasta la entrega.</p>
+            <ol class="tracking-steps">
+          <li class="tracking-step reveal">
+            <span class="tracking-step-no" aria-hidden="true">01</span>
+            <div><h3>Aviso de expedición</h3><p>Cuando el transportista o transitario recibe su pedido, compartimos el nombre del transportista, el número de seguimiento o de conocimiento de embarque y el enlace de seguimiento disponible a través del contacto de su pedido.</p></div>
+          </li>
+          <li class="tracking-step reveal">
+            <span class="tracking-step-no" aria-hidden="true">02</span>
+            <div><h3>Consulte con el transportista</h3><p>Abra la página oficial de seguimiento del transportista o transitario e introduzca el número. Para carga aérea o marítima, use la referencia del conocimiento de embarque aéreo o marítimo que le facilitamos.</p></div>
+          </li>
+          <li class="tracking-step reveal">
+            <span class="tracking-step-no" aria-hidden="true">03</span>
+            <div><h3>Interprete los hitos</h3><p>Los escaneos de mensajería express suelen ser detallados. La carga aérea y marítima se actualiza en hitos de almacén, aeropuerto o puerto, y puede detenerse durante el despacho de aduanas.</p></div>
+          </li>
+          <li class="tracking-step reveal">
+            <span class="tracking-step-no" aria-hidden="true">04</span>
+            <div><h3>Si el rastro se detiene</h3><p>Espere 24–48 horas para el primer escaneo tras la expedición. Si el estado se estanca o la entrega parece incorrecta, contáctenos con el número de pedido y de seguimiento para consultarlo con el transportista.</p></div>
+          </li>
+            </ol>
+            <div class="tracking-tip reveal">
+              <span class="tracking-tip-label">CONSEJO DE RECEPCIÓN</span>
+              <p>Conserve la caja, las etiquetas y la lista de embalaje hasta comprobar la entrega. Si el envío llega dañado, fotografíe la caja exterior y contáctenos lo antes posible.</p>
+            </div>
+          </div>
+          <aside class="track-panel reveal" aria-label="REGISTRO DE EXPEDICIÓN">
+            <div class="track-panel-head">
+              <span>REGISTRO DE EXPEDICIÓN</span>
+              <span class="track-panel-badge">ILUSTRATIVO / NO ES SEGUIMIENTO EN VIVO</span>
+            </div>
+            <p class="track-panel-title">Lo que compartimos con cada envío</p>
+            <ul class="track-fields">
+            <li><span class="track-field-no" aria-hidden="true">01</span><div><span class="track-field-label">TRANSPORTISTA / TRANSITARIO</span><strong>Nombre del transportista y servicio</strong></div></li>
+            <li><span class="track-field-no" aria-hidden="true">02</span><div><span class="track-field-label">SEGUIMIENTO / CONOCIMIENTO</span><strong>Número de seguimiento, AWB o B/L</strong></div></li>
+            <li><span class="track-field-no" aria-hidden="true">03</span><div><span class="track-field-label">ENLACE DE SEGUIMIENTO</span><strong>Página oficial o portal del transportista</strong></div></li>
+            </ul>
+            <ol class="track-route"><li><span class="track-dot" aria-hidden="true"></span><span>EXPEDIDO</span></li><li><span class="track-dot" aria-hidden="true"></span><span>EN TRÁNSITO</span></li><li><span class="track-dot" aria-hidden="true"></span><span>ENTREGADO</span></li></ol>
+            <p class="track-panel-note">Los hitos mostrados son ilustrativos. Los escaneos reales y su cobertura dependen del transportista o transitario y del servicio seleccionado.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <div class="resource-action">
+      <div class="container resource-action-inner">
+        <a class="resource-cta" href="quote-es.html">
+          <span>Solicitar cotización</span>
+          <span class="resource-cta-icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid-bg" aria-hidden="true"></div>
+    <div class="footer-watermark" aria-hidden="true">DOROTHY</div>
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-brandline">
+            <img class="footer-mark" src="assets/img/dorothy-mark-light.svg" width="64" height="64" alt="">
+            <div class="footer-wordmark">Dorothy<span>.</span></div>
+          </div>
+          <p class="footer-tag">Precisión que <span>se ve<span>.</span></span></p>
+          <p class="footer-blurb">Desde Fuyong, Shenzhen: cada placa se entrega como un resultado verificable.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Explorar</h3>
+          <a href="es/index.html">Inicio</a>
+<a href="es/capabilities.html">Capacidades</a>
+<a href="es/industries.html">Sectores</a>
+<a href="es/factory.html">Fábrica</a>
+<a href="es/quality.html">Calidad</a>
+<a href="es/contact.html">Contacto</a>
+<a href="faq-es.html">FAQ</a>
+<a href="how-it-works-es.html">Cómo funciona</a>
+<a href="shipping-es.html">Envío y Plazos</a>
+<a href="quote-es.html">Cotización</a>
+        </div>
+        <div class="footer-col">
+          <h3>Capacidades clave</h3>
+          <a href="es/capabilities.html">PCB de alta capa e híbridas</a>
+          <a href="es/capabilities.html">HDI y rígido-flex</a>
+          <a href="es/capabilities.html">Cobre pesado y térmica</a>
+          <a href="es/capabilities.html">PCBA integral</a>
+        </div>
+        <div class="footer-col footer-col-cta">
+          <h3>Iniciar un proyecto</h3>
+          <a class="footer-big-link" href="es/contact.html">Reservar revisión DFM <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="footer-big-link" href="quote-es.html">Solicitar cotización de prototipo <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <p class="footer-location"><span aria-hidden="true">+</span>Shenzhen · Fuyong / planta de 45,000 m²</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Dorothy · Fabricación de PCB / PCBA</span>
+        <a class="back-top" href="#top">Volver arriba <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

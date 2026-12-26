@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>获取报价｜Dorothy — PCB / PCBA 在线询价</title>
+  <meta name="description" content="向 Dorothy 提交 PCB / PCBA 报价需求：数量、层数、板子尺寸、板厚、表面处理、期望交期、是否有 Gerber 文件及联系邮箱。八项信息，一次理清。">
+  <meta name="theme-color" content="#0C4D43">
+  <link rel="icon" href="assets/img/dorothy-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/resources.css">
+  <link rel="stylesheet" href="assets/css/service-pages.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top" data-page="quote" data-lang="zh" data-expanded-nav="true">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-hdi" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+    <symbol id="i-thermal" viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 9-12h-6l1-8Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11Z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+  </svg>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.1 7.7 7.5 9.5 4.4-1.8 7.5-5 7.5-9.5V6L12 3Z"/><path d="m8.6 12 2.3 2.3 4.5-4.7"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2c3.2 3.5 5.6 6.5 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-3.1 2.4-6.1 5.6-9.6Z"/><path d="M8.9 13.6c.5 1.5 1.7 2.4 3.2 2.4"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9M7.7 5.2l8.6 4.6"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.8 12.3V4.5h7.7l8.7 8.7-7.7 7.7-8.7-8.6Z"/><circle cx="8" cy="8.1" r="1.1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2v5.2l3.4 2"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.8 6.5h11v9.8h-11zM13.8 9.5h3.4l3 3.2v3.6h-6.4z"/><circle cx="7" cy="18" r="1.9"/><circle cx="17" cy="18" r="1.9"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="m21 3-7.3 18-3.2-7.5L3 10.3 21 3Z"/><path d="m10.5 13.5 4.2-4.2"/></symbol>
+    <symbol id="i-ship" viewBox="0 0 24 24"><path d="M4 15.5h16l-2.2 4.5H6.2L4 15.5Z"/><path d="M6.5 15.5V8.8h11v6.7M12 4v11.5M8.5 18.2c1.1 1 2.3 1 3.5 0 1.1 1 2.3 1 3.5 0 1.1 1 2.3 1 3.5 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.6"/><path d="m15.6 15.6 4.8 4.8"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h6.8l5.2 5.2v11.8H6z"/><path d="M12.8 3.5v5.2H18M9 13.2h6M9 16.4h6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7.2 8 5.9 8-5.9"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M3.5 12h17M12 3.3c2.4 2.4 3.7 5.4 3.7 8.7s-1.3 6.3-3.7 8.7c-2.4-2.4-3.7-5.4-3.7-8.7S9.6 5.7 12 3.3Z"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="wordmark" href="zh/index.html" aria-label="Dorothy — 首页">
+        <img class="wordmark-mark" src="assets/img/dorothy-mark.svg" width="64" height="64" alt="">
+        <span class="wordmark-name">Dorothy<span class="wordmark-dot">.</span></span>
+        <span class="wordmark-meta">PCB / PCBA<br>深圳</span>
+      </a>
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="zh/index.html">首页</a>
+<a href="zh/capabilities.html">制造能力</a>
+<a href="zh/industries.html">行业方案</a>
+<a href="zh/factory.html">工厂实景</a>
+<a href="zh/quality.html">品质追溯</a>
+<a href="zh/contact.html">联系我们</a>
+<a href="faq-zh.html">常见问题</a>
+<a href="how-it-works-zh.html">合作流程</a>
+<a href="shipping-zh.html">运输与交期</a>
+<a href="quote-zh.html" class="is-active" aria-current="page">获取报价</a>
+      </nav>
+      <a class="btn btn-primary btn-small header-cta" href="zh/contact.html">
+        <span>预约 DFM 评审</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
+      <div class="lang-switch" role="group" aria-label="选择语言">
+        <a href="quote-zh.html" lang="zh-CN" hreflang="zh-CN" title="中文 (ZH)" aria-label="中文 (ZH)" aria-current="true">中文 ZH</a>
+<a href="quote-en.html" lang="en" hreflang="en" title="English (EN)" aria-label="English (EN)">EN</a>
+<a href="quote-es.html" lang="es" hreflang="es" title="Español (ES)" aria-label="Español (ES)">ES</a>
+<a href="quote-ja.html" lang="ja" hreflang="ja" title="日本語 (JA)" aria-label="日本語 (JA)">JA</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="打开导航菜单" data-open-label="打开导航菜单" data-close-label="关闭导航菜单">
+        <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <nav aria-label="移动端导航">
+        <a href="zh/index.html">首页 <span>01</span></a>
+<a href="zh/capabilities.html">制造能力 <span>02</span></a>
+<a href="zh/industries.html">行业方案 <span>03</span></a>
+<a href="zh/factory.html">工厂实景 <span>04</span></a>
+<a href="zh/quality.html">品质追溯 <span>05</span></a>
+<a href="zh/contact.html">联系我们 <span>06</span></a>
+<a href="faq-zh.html">常见问题 <span>07</span></a>
+<a href="how-it-works-zh.html">合作流程 <span>08</span></a>
+<a href="shipping-zh.html">运输与交期 <span>09</span></a>
+<a href="quote-zh.html" class="is-active" aria-current="page">获取报价 <span>10</span></a>
+      </nav>
+      <a class="btn btn-primary mobile-nav-cta" href="zh/contact.html">
+        <span>预约 DFM 评审</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
+      <p class="mobile-nav-meta">深圳 · 福永 / 45,000㎡ 智造基地</p>
+    </div>
+  </header>
+  <main id="main">
+    <section class="resource-hero svc-hero svc-hero-quote">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container svc-hero-grid">
+        <div class="svc-hero-copy">
+          <p class="resource-eyebrow">询价 / 8 项关键信息</p>
+          <h1>获取报价</h1>
+          <p class="svc-hero-lead">只需八项信息。告诉我们板子规格、工艺偏好和期望交期，接下来的工程评估交给我们。</p>
+          <dl class="svc-hero-facts" aria-label="获取报价｜Dorothy — PCB / PCBA 在线询价"><div><dt>项关键信息</dt><dd>08</dd></div><div><dt>PCB 制造能力</dt><dd>2–32 层</dd></div><div><dt>同一套品质体系</dt><dd>打样 → 量产</dd></div></dl>
+        </div>
+        <figure class="svc-hero-figure">
+          <div class="svc-hero-frame">
+            <span class="corner corner-tl" aria-hidden="true"></span>
+            <span class="corner corner-tr" aria-hidden="true"></span>
+            <span class="corner corner-bl" aria-hidden="true"></span>
+            <span class="corner corner-br" aria-hidden="true"></span>
+            <img src="assets/img/industry-consumer.webp" width="1100" height="1100" fetchpriority="high" decoding="async" alt="Khadas Tone 音频板与 VIM2 机顶盒拆解实拍，展示黑色 PCB 与镀金音频接口">
+          </div>
+            <figcaption class="svc-figure-caption">
+              <span><i aria-hidden="true"></i>图 Q1 / 音频 PCBA 与整机组装实拍</span>
+              <span>真实产品实拍</span>
+            </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="quote-body" aria-labelledby="quote-form-title">
+      <div class="container quote-layout">
+        <aside class="quote-aside reveal">
+          <p class="quote-aside-kicker">询价前 / 准备</p>
+          <h2 class="quote-aside-title">信息越清楚，<br>报价越准确。</h2>
+          <p class="quote-aside-lead">不必今天就确定所有细节。不确定的选项可以选择“不确定，请建议”，工程师会与您确认叠层、表面处理和交期。</p>
+          <ol class="quote-aside-steps">
+            <li>
+              <span class="quote-aside-no" aria-hidden="true">01</span>
+              <div><h3>说明板子基本信息</h3><p>数量、层数、外形尺寸与板厚，决定材料与工艺路线的基本方向。</p></div>
+            </li>
+            <li>
+              <span class="quote-aside-no" aria-hidden="true">02</span>
+              <div><h3>标注工艺与时间偏好</h3><p>表面处理与期望交期，帮助团队评估合适的工艺与排期。</p></div>
+            </li>
+            <li>
+              <span class="quote-aside-no" aria-hidden="true">03</span>
+              <div><h3>告诉我们 Gerber 状态</h3><p>现在有或没有都可以。资料齐备后，请通过“联系我们”页面正式发送 Gerber 与钻孔文件，启动 DFM。</p></div>
+            </li>
+          </ol>
+          <div class="quote-aside-links">
+            <a class="quote-aside-primary" href="zh/contact.html"><span>前往联系我们，正式提交询价</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="quote-aside-secondary" href="shipping-zh.html"><span>查看运输与交期</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          </div>
+        </aside>
+        <div class="quote-card reveal">
+          <form id="quoteForm" class="qf" novalidate data-messages="{&quot;quantity&quot;:&quot;请填写有效的数量（至少 1）。&quot;,&quot;layers&quot;:&quot;请选择 PCB 层数。&quot;,&quot;size&quot;:&quot;请填写有效的长度和宽度。&quot;,&quot;thickness&quot;:&quot;请选择板厚。&quot;,&quot;finish&quot;:&quot;请选择表面处理。&quot;,&quot;leadtime&quot;:&quot;请选择期望交期。&quot;,&quot;gerber&quot;:&quot;请选择 Gerber 文件状态。&quot;,&quot;emailRequired&quot;:&quot;请填写联系邮箱。&quot;,&quot;emailInvalid&quot;:&quot;请输入有效的邮箱地址，例如 name@company.com。&quot;,&quot;fix&quot;:&quot;请检查标出的字段后再继续。&quot;,&quot;ready&quot;:&quot;信息已检查完整。本页面仅作前端展示，尚未发送或保存。如需正式询价，请前往“联系我们”页面。&quot;}">
+            <div class="qf-head">
+              <div>
+                <p class="qf-kicker">项目需求 / 报价表单</p>
+                <h2 class="qf-title" id="quote-form-title">填写询价信息</h2>
+              </div>
+              <p class="qf-required">带 * 的字段为必填项。</p>
+            </div>
+            <div class="qf-grid">
+            <div class="field qf-field">
+              <label for="q-quantity"><span class="qf-no" aria-hidden="true">01</span><span class="qf-label-text">数量 <span class="req" aria-hidden="true">*</span></span></label>
+              <div class="qf-input-wrap">
+                <input id="q-quantity" name="quantity" type="number" inputmode="numeric" min="1" step="1" placeholder="例如 100" autocomplete="off" required aria-describedby="q-quantity-unit q-quantity-error">
+                <span class="qf-unit" id="q-quantity-unit">片</span>
+              </div>
+              <p class="field-error" id="q-quantity-error" aria-live="polite"></p>
+            </div>
+            <div class="field qf-field">
+              <label for="q-layers"><span class="qf-no" aria-hidden="true">02</span><span class="qf-label-text">PCB 层数 <span class="req" aria-hidden="true">*</span></span></label>
+              <div class="select-wrap">
+                <select id="q-layers" name="layers" autocomplete="off" required aria-describedby="q-layers-error">
+                  <option value="" selected disabled>请选择层数</option><option value="2 层">2 层</option><option value="4 层">4 层</option><option value="6 层">6 层</option><option value="8 层">8 层</option><option value="10 层">10 层</option><option value="12 层">12 层</option><option value="16 层">16 层</option><option value="20 层">20 层</option><option value="24 层">24 层</option><option value="32 层">32 层</option><option value="不确定，请建议">不确定，请建议</option>
+                </select>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+              </div>
+              <p class="field-error" id="q-layers-error" aria-live="polite"></p>
+            </div>
+            <fieldset class="field qf-field qf-size">
+              <legend><span class="qf-no" aria-hidden="true">03</span><span class="qf-label-text">板子尺寸 <span class="req" aria-hidden="true">*</span></span></legend>
+              <div class="qf-size-row">
+                <div class="qf-size-box">
+                  <label for="q-length">长度</label>
+                  <div class="qf-input-wrap">
+                    <input id="q-length" name="length" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="例如 100" autocomplete="off" required aria-describedby="q-size-hint q-size-error">
+                    <span class="qf-unit" aria-hidden="true">mm</span>
+                  </div>
+                </div>
+                <span class="qf-times" aria-hidden="true">×</span>
+                <div class="qf-size-box">
+                  <label for="q-width">宽度</label>
+                  <div class="qf-input-wrap">
+                    <input id="q-width" name="width" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="例如 80" autocomplete="off" required aria-describedby="q-size-hint q-size-error">
+                    <span class="qf-unit" aria-hidden="true">mm</span>
+                  </div>
+                </div>
+              </div>
+              <p class="qf-hint" id="q-size-hint">单板外形尺寸，单位 mm。</p>
+              <p class="field-error" id="q-size-error" aria-live="polite"></p>
+            </fieldset>
+            <div class="field qf-field">
+              <label for="q-thickness"><span class="qf-no" aria-hidden="true">04</span><span class="qf-label-text">板厚 <span class="req" aria-hidden="true">*</span></span></label>
+              <div class="select-wrap">
+                <select id="q-thickness" name="thickness" autocomplete="off" required aria-describedby="q-thickness-error">
+                  <option value="" selected disabled>请选择板厚</option><option value="0.4 mm">0.4 mm</option><option value="0.6 mm">0.6 mm</option><option value="0.8 mm">0.8 mm</option><option value="1.0 mm">1.0 mm</option><option value="1.2 mm">1.2 mm</option><option value="1.6 mm">1.6 mm</option><option value="2.0 mm">2.0 mm</option><option value="2.5 mm">2.5 mm</option><option value="3.0 mm">3.0 mm</option><option value="3.2 mm">3.2 mm</option><option value="不确定，请建议">不确定，请建议</option>
+                </select>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+              </div>
+              <p class="field-error" id="q-thickness-error" aria-live="polite"></p>
+            </div>
+            <div class="field qf-field">
+              <label for="q-finish"><span class="qf-no" aria-hidden="true">05</span><span class="qf-label-text">表面处理 <span class="req" aria-hidden="true">*</span></span></label>
+              <div class="select-wrap">
+                <select id="q-finish" name="finish" autocomplete="off" required aria-describedby="q-finish-error">
+                  <option value="" selected disabled>请选择表面处理</option><option value="无铅喷锡（HASL）">无铅喷锡（HASL）</option><option value="沉金（ENIG）">沉金（ENIG）</option><option value="OSP">OSP</option><option value="沉银">沉银</option><option value="沉锡">沉锡</option><option value="硬金（金手指）">硬金（金手指）</option><option value="不确定，请建议">不确定，请建议</option>
+                </select>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+              </div>
+              <p class="field-error" id="q-finish-error" aria-live="polite"></p>
+            </div>
+            <div class="field qf-field">
+              <label for="q-leadtime"><span class="qf-no" aria-hidden="true">06</span><span class="qf-label-text">期望交期 <span class="req" aria-hidden="true">*</span></span></label>
+              <div class="select-wrap">
+                <select id="q-leadtime" name="leadtime" autocomplete="off" required aria-describedby="q-leadtime-error">
+                  <option value="" selected disabled>请选择期望交期</option><option value="标准交期（按报价单）">标准交期（按报价单）</option><option value="加急（尽早安排）">加急（尽早安排）</option><option value="弹性交期（请建议）">弹性交期（请建议）</option>
+                </select>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+              </div>
+              <p class="field-error" id="q-leadtime-error" aria-live="polite"></p>
+            </div>
+            <fieldset class="field qf-field qf-gerber">
+              <legend><span class="qf-no" aria-hidden="true">07</span><span class="qf-label-text">是否有 Gerber 文件？ <span class="req" aria-hidden="true">*</span></span></legend>
+              <div class="qf-radio-row">
+                <label class="qf-radio"><input type="radio" name="gerber" value="有" required aria-describedby="q-gerber-hint q-gerber-error"><span>有</span></label><label class="qf-radio"><input type="radio" name="gerber" value="没有" required aria-describedby="q-gerber-hint q-gerber-error"><span>没有</span></label><label class="qf-radio"><input type="radio" name="gerber" value="暂时没有，可以准备" required aria-describedby="q-gerber-hint q-gerber-error"><span>暂时没有，可以准备</span></label>
+              </div>
+              <p class="qf-hint" id="q-gerber-hint">只需告知状态，本页面不会上传文件。</p>
+              <p class="field-error" id="q-gerber-error" aria-live="polite"></p>
+            </fieldset>
+            <div class="field qf-field qf-email">
+              <label for="q-email"><span class="qf-no" aria-hidden="true">08</span><span class="qf-label-text">联系邮箱 <span class="req" aria-hidden="true">*</span></span></label>
+              <input id="q-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="name@company.com" required aria-describedby="q-email-hint q-email-error">
+              <p class="qf-hint" id="q-email-hint">用于就这份询价与您联系。</p>
+              <p class="field-error" id="q-email-error" aria-live="polite"></p>
+            </div>
+            </div>
+            <div class="qf-actions">
+              <button class="btn btn-primary qf-submit" type="submit">
+                <span>提交询价</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+              <p class="qf-demo-note">本页面仅作前端展示：填写内容只会在当前浏览器中检查，不会发送、上传或保存到任何服务器。</p>
+            </div>
+            <p class="qf-status" id="quoteStatus" role="status" aria-live="polite" tabindex="-1"></p>
+            <a class="qf-confirm-link" id="quoteContactLink" href="zh/contact.html" hidden><span>前往联系我们，正式提交询价</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </form>
+        </div>
+      </div>
+    </section>
+    <div class="resource-action">
+      <div class="container resource-action-inner">
+        <a class="resource-cta" href="zh/contact.html">
+          <span>联系我们</span>
+          <span class="resource-cta-icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid-bg" aria-hidden="true"></div>
+    <div class="footer-watermark" aria-hidden="true">DOROTHY</div>
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-brandline">
+            <img class="footer-mark" src="assets/img/dorothy-mark-light.svg" width="64" height="64" alt="">
+            <div class="footer-wordmark">Dorothy<span>.</span></div>
+          </div>
+          <p class="footer-tag">精密，<span>看得见<span>。</span></span></p>
+          <p class="footer-blurb">从深圳福永出发，把每一块板做成可验证的交付。</p>
+        </div>
+        <div class="footer-col">
+          <h3>探索网站</h3>
+          <a href="zh/index.html">首页</a>
+<a href="zh/capabilities.html">制造能力</a>
+<a href="zh/industries.html">行业方案</a>
+<a href="zh/factory.html">工厂实景</a>
+<a href="zh/quality.html">品质追溯</a>
+<a href="zh/contact.html">联系我们</a>
+<a href="faq-zh.html">常见问题</a>
+<a href="how-it-works-zh.html">合作流程</a>
+<a href="shipping-zh.html">运输与交期</a>
+<a href="quote-zh.html">获取报价</a>
+        </div>
+        <div class="footer-col">
+          <h3>核心能力</h3>
+          <a href="zh/capabilities.html">高多层与混压背板</a>
+          <a href="zh/capabilities.html">HDI 与刚柔结合</a>
+          <a href="zh/capabilities.html">厚铜与散热管理</a>
+          <a href="zh/capabilities.html">一站式 PCBA</a>
+        </div>
+        <div class="footer-col footer-col-cta">
+          <h3>启动项目</h3>
+          <a class="footer-big-link" href="zh/contact.html">预约 DFM 评审 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="footer-big-link" href="quote-zh.html">获取打样报价 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <p class="footer-location"><span aria-hidden="true">+</span>深圳 · 福永 / 45,000㎡ 智造基地</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Dorothy · PCB / PCBA 制造</span>
+        <a class="back-top" href="#top">回到顶部 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/service-pages.js" defer></script>
+</body>
+</html>

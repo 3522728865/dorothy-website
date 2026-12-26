@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>配送・納期 | Dorothy — 梱包、納期、運賃、出荷追跡</title>
+  <meta name="description" content="DorothyのPCB梱包、試作・量産の納期の考え方、EXW・FOBの運賃・取引条件、出荷追跡の方法をご案内します。最終的な納期と運賃はお見積もりによります。">
+  <meta name="theme-color" content="#0C4D43">
+  <link rel="icon" href="assets/img/dorothy-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/resources.css">
+  <link rel="stylesheet" href="assets/css/service-pages.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top" data-page="shipping" data-lang="ja" data-expanded-nav="true">
+  <a class="skip-link" href="#main">メインコンテンツへ移動</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-hdi" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+    <symbol id="i-thermal" viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 9-12h-6l1-8Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11Z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+  </svg>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.1 7.7 7.5 9.5 4.4-1.8 7.5-5 7.5-9.5V6L12 3Z"/><path d="m8.6 12 2.3 2.3 4.5-4.7"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2c3.2 3.5 5.6 6.5 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-3.1 2.4-6.1 5.6-9.6Z"/><path d="M8.9 13.6c.5 1.5 1.7 2.4 3.2 2.4"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9M7.7 5.2l8.6 4.6"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.8 12.3V4.5h7.7l8.7 8.7-7.7 7.7-8.7-8.6Z"/><circle cx="8" cy="8.1" r="1.1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2v5.2l3.4 2"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.8 6.5h11v9.8h-11zM13.8 9.5h3.4l3 3.2v3.6h-6.4z"/><circle cx="7" cy="18" r="1.9"/><circle cx="17" cy="18" r="1.9"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="m21 3-7.3 18-3.2-7.5L3 10.3 21 3Z"/><path d="m10.5 13.5 4.2-4.2"/></symbol>
+    <symbol id="i-ship" viewBox="0 0 24 24"><path d="M4 15.5h16l-2.2 4.5H6.2L4 15.5Z"/><path d="M6.5 15.5V8.8h11v6.7M12 4v11.5M8.5 18.2c1.1 1 2.3 1 3.5 0 1.1 1 2.3 1 3.5 0 1.1 1 2.3 1 3.5 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.6"/><path d="m15.6 15.6 4.8 4.8"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h6.8l5.2 5.2v11.8H6z"/><path d="M12.8 3.5v5.2H18M9 13.2h6M9 16.4h6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7.2 8 5.9 8-5.9"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M3.5 12h17M12 3.3c2.4 2.4 3.7 5.4 3.7 8.7s-1.3 6.3-3.7 8.7c-2.4-2.4-3.7-5.4-3.7-8.7S9.6 5.7 12 3.3Z"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="wordmark" href="ja/index.html" aria-label="Dorothy — ホーム">
+        <img class="wordmark-mark" src="assets/img/dorothy-mark.svg" width="64" height="64" alt="">
+        <span class="wordmark-name">Dorothy<span class="wordmark-dot">.</span></span>
+        <span class="wordmark-meta">PCB / PCBA<br>深セン</span>
+      </a>
+      <nav class="desktop-nav" aria-label="メインナビゲーション">
+        <a href="ja/index.html">ホーム</a>
+<a href="ja/capabilities.html">製造能力</a>
+<a href="ja/industries.html">業界ソリューション</a>
+<a href="ja/factory.html">工場紹介</a>
+<a href="ja/quality.html">品質保証</a>
+<a href="ja/contact.html">お問い合わせ</a>
+<a href="faq-ja.html">FAQ</a>
+<a href="how-it-works-ja.html">ご注文の流れ</a>
+<a href="shipping-ja.html" class="is-active" aria-current="page">配送・納期</a>
+<a href="quote-ja.html">見積もり依頼</a>
+      </nav>
+      <a class="btn btn-primary btn-small header-cta" href="ja/contact.html">
+        <span>DFMレビューを予約</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
+      <div class="lang-switch" role="group" aria-label="言語を選択">
+        <a href="shipping-zh.html" lang="zh-CN" hreflang="zh-CN" title="中文 (ZH)" aria-label="中文 (ZH)">中文 ZH</a>
+<a href="shipping-en.html" lang="en" hreflang="en" title="English (EN)" aria-label="English (EN)">EN</a>
+<a href="shipping-es.html" lang="es" hreflang="es" title="Español (ES)" aria-label="Español (ES)">ES</a>
+<a href="shipping-ja.html" lang="ja" hreflang="ja" title="日本語 (JA)" aria-label="日本語 (JA)" aria-current="true">JA</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="ナビゲーションメニューを開く" data-open-label="ナビゲーションメニューを開く" data-close-label="ナビゲーションメニューを閉じる">
+        <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <nav aria-label="モバイルナビゲーション">
+        <a href="ja/index.html">ホーム <span>01</span></a>
+<a href="ja/capabilities.html">製造能力 <span>02</span></a>
+<a href="ja/industries.html">業界ソリューション <span>03</span></a>
+<a href="ja/factory.html">工場紹介 <span>04</span></a>
+<a href="ja/quality.html">品質保証 <span>05</span></a>
+<a href="ja/contact.html">お問い合わせ <span>06</span></a>
+<a href="faq-ja.html">FAQ <span>07</span></a>
+<a href="how-it-works-ja.html">ご注文の流れ <span>08</span></a>
+<a href="shipping-ja.html" class="is-active" aria-current="page">配送・納期 <span>09</span></a>
+<a href="quote-ja.html">見積もり依頼 <span>10</span></a>
+      </nav>
+      <a class="btn btn-primary mobile-nav-cta" href="ja/contact.html">
+        <span>DFMレビューを予約</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
+      <p class="mobile-nav-meta">深セン · Fuyong / 45,000m² 製造拠点</p>
+    </div>
+  </header>
+  <main id="main">
+    <section class="resource-hero svc-hero svc-hero-shipping">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container svc-hero-grid">
+        <div class="svc-hero-copy">
+          <p class="resource-eyebrow">物流・配送 / 工場からお客様のもとへ</p>
+          <h1>配送・納期</h1>
+          <p class="svc-hero-lead">保護梱包、試作・量産の納期、EXW／FOBの取引条件、追跡方法まで。Dorothyの出荷についての実務情報をまとめました。</p>
+          <dl class="svc-hero-facts" aria-label="配送・納期 | Dorothy — 梱包、納期、運賃、出荷追跡"><div><dt>ガイド項目</dt><dd>04</dd></div><div><dt>取引条件</dt><dd>EXW · FOB</dd></div><div><dt>出荷拠点</dt><dd>深セン</dd></div></dl>
+        </div>
+        <figure class="svc-hero-figure">
+          <div class="svc-hero-frame">
+            <span class="corner corner-tl" aria-hidden="true"></span>
+            <span class="corner corner-tr" aria-hidden="true"></span>
+            <span class="corner corner-bl" aria-hidden="true"></span>
+            <span class="corner corner-br" aria-hidden="true"></span>
+            <img src="assets/img/cap-highlayer.webp" width="801" height="565" fetchpriority="high" decoding="async" alt="金色のパッドが見える緑色の多層ベア基板を重ねた写真。梱包前の状態">
+              <span class="svc-hero-badge"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>輸出向け保護梱包</span></span>
+          </div>
+            <figcaption class="svc-figure-caption">
+              <span><i aria-hidden="true"></i>図 S1 / ベア基板の積層</span>
+              <span>実製品の写真</span>
+            </figcaption>
+        </figure>
+      </div>
+    </section>
+    <nav class="ship-index" aria-label="配送・納期の目次">
+      <div class="container ship-index-inner">
+        <p class="ship-index-label">このページの内容 / 04</p>
+        <ol class="ship-index-list">
+          <li>
+            <a class="ship-index-link" href="#packaging">
+              <span class="ship-index-no" aria-hidden="true">01</span>
+              <span><strong>製品の梱包</strong><small>帯電・湿気・衝撃から保護</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="ship-index-link" href="#lead-time">
+              <span class="ship-index-no" aria-hidden="true">02</span>
+              <span><strong>納期について</strong><small>試作と量産の計画目安</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="ship-index-link" href="#freight">
+              <span class="ship-index-no" aria-hidden="true">03</span>
+              <span><strong>運賃・取引条件</strong><small>EXW、FOB、お見積もり運賃</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="ship-index-link" href="#tracking">
+              <span class="ship-index-no" aria-hidden="true">04</span>
+              <span><strong>出荷追跡の方法</strong><small>注文の進捗を追うには</small></span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </nav>
+    <section class="svc-section svc-packaging" id="packaging" aria-labelledby="packaging-title">
+      <div class="container">
+        <div class="svc-split svc-split-packaging">
+          <div class="svc-copy">
+        <header class="svc-section-head reveal">
+          <span class="svc-num" aria-hidden="true">01</span>
+          <div>
+            <p class="svc-kicker">製品の梱包</p>
+            <h2 class="svc-h2" id="packaging-title">輸送の最後まで、<br>守り抜く。</h2>
+          </div>
+        </header>
+            <p class="svc-lead reveal">基板は精密部品であり、一般貨物ではありません。標準の輸出梱包では、静電気・湿気・機械的衝撃から保護し、受入確認がしやすいよう外箱に表示を行います。</p>
+            <ul class="pack-points">
+              <li class="pack-point reveal">
+                <span class="pack-point-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+                <div>
+                  <h3>帯電防止</h3>
+                  <p>PCBおよび実装済み基板は、静電気対策された環境で扱い、ESD対応材料で梱包。露出したパッドや配線、部品を保護します。</p>
+                </div>
+              </li>
+              <li class="pack-point reveal">
+                <span class="pack-point-icon"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg></span>
+                <div>
+                  <h3>湿気対策</h3>
+                  <p>標準の輸出梱包では、乾燥剤と湿度指示カードを入れた防湿袋を使用し、輸送中の酸化やデラミネーションのリスクを抑えます。</p>
+                </div>
+              </li>
+              <li class="pack-point reveal">
+                <span class="pack-point-icon"><svg class="icon" aria-hidden="true"><use href="#i-package"/></svg></span>
+                <div>
+                  <h3>緩衝材と外箱</h3>
+                  <p>基板の積層は仕切りと緩衝材で保護。剛性の高い外箱で動きを抑え、取扱いや輸送時の衝撃を吸収します。</p>
+                </div>
+              </li>
+              <li class="pack-point reveal">
+                <span class="pack-point-icon"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></span>
+                <div>
+                  <h3>検査と表示</h3>
+                  <p>OQCが出荷前に梱包、ラベル、数量、書類を確認します。外箱ラベルと梱包明細には、品番、リビジョン、数量、注文情報を記載します。</p>
+                </div>
+              </li>
+            </ul>
+            <p class="svc-note reveal"><strong>梱包について</strong><span>最終的な梱包方法や、ESDトレー、防湿梱包などの特別な保護要件は、お見積もりおよび注文確定時に確認します。</span></p>
+          </div>
+          <figure class="pack-figure reveal">
+            <div class="pack-figure-frame">
+              <span class="corner corner-tl" aria-hidden="true"></span>
+              <span class="corner corner-br" aria-hidden="true"></span>
+              <img src="assets/img/hero-board-1400.webp" width="1400" height="788" loading="lazy" decoding="async" alt="ヒートシンクやコネクタ、高密度の表面実装部品を備えた青色のINTERRA産業用制御PCBA">
+            </div>
+            <figcaption class="svc-figure-caption">
+              <span><i aria-hidden="true"></i>図 S2 / 梱包前の完成PCBA</span>
+              <span>実製品の写真</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="svc-section svc-section-dark svc-leadtime" id="lead-time" aria-labelledby="leadtime-title">
+      <div class="svc-dark-grid" aria-hidden="true"></div>
+      <div class="container">
+        
+        <header class="svc-section-head reveal">
+          <span class="svc-num" aria-hidden="true">02</span>
+          <div>
+            <p class="svc-kicker">納期のご案内 / 計画の目安</p>
+            <h2 class="svc-h2" id="leadtime-title">試作も量産も、<br>納期は見積書で。</h2>
+          </div>
+        </header>
+        <p class="svc-lead reveal">試作と量産では工程が異なります。下表は初期検討の目安です。実際の納期は、お見積もりに記載の日程をご確認ください。</p>
+        <div class="lead-grid">
+            <article class="lead-card reveal">
+              <div class="lead-card-top">
+                <span class="lead-card-tag">試作</span>
+                <span class="lead-card-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+              </div>
+              <h3 class="lead-card-name">試作</h3>
+              <p class="lead-card-window"><strong>3–7</strong><span>営業日</span></p>
+              <p class="lead-card-caption">標準的な計画目安*</p>
+              <p class="lead-card-desc">DFMレビューと注文確定後、標準的な仕様の基板に適用。設計検証や初品承認に適しています。</p>
+            </article>
+            <article class="lead-card reveal">
+              <div class="lead-card-top">
+                <span class="lead-card-tag">量産</span>
+                <span class="lead-card-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+              </div>
+              <h3 class="lead-card-name">量産</h3>
+              <p class="lead-card-window"><strong>12–20</strong><span>営業日</span></p>
+              <p class="lead-card-caption">標準的な計画目安*</p>
+              <p class="lead-card-desc">試作品の承認と量産発注の確定後、反復生産に適用。数量、層数、材料、検査内容により日程は変わります。</p>
+            </article>
+        </div>
+        <div class="lead-factors reveal">
+          <p class="lead-factors-label">納期が変わる主な要因</p>
+          <ul><li>積層構成の複雑さ</li><li>材料の入手性</li><li>表面処理</li><li>数量と検査</li></ul>
+        </div>
+        <div class="lead-callout reveal">
+          <span class="lead-callout-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+          <div>
+            <p class="lead-callout-label">最終的な納期</p>
+            <p class="lead-callout-text">最終納期は見積書の記載を優先します。</p>
+            <p class="lead-callout-note">上記の期間は計画の目安であり、納期を保証するものではありません。営業日は週末および祝祭日を除きます。複雑な積層、特殊材料、厚銅、インピーダンス制御、追加検査などは、さらに時間を要する場合があります。図面・仕様・注文確定がそろった時点から納期を算出します。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="svc-section svc-freight" id="freight" aria-labelledby="freight-title">
+      <div class="container">
+        
+        <header class="svc-section-head reveal">
+          <span class="svc-num" aria-hidden="true">03</span>
+          <div>
+            <p class="svc-kicker">運賃・取引条件</p>
+            <h2 class="svc-h2" id="freight-title">条件を明確に、<br>費用は見えるように。</h2>
+          </div>
+        </header>
+        <p class="svc-lead reveal">合意したインコタームズに基づき見積もり・出荷します。EXWとFOBを基本とし、指定場所または港、選択した輸送サービスをお見積もりに明記します。</p>
+        <div class="freight-grid">
+            <article class="term-card reveal">
+              <div class="term-card-head">
+                <span class="term-code" aria-hidden="true">EXW</span>
+                <h3 class="term-name">工場渡し</h3>
+                <p class="term-place">指定場所：Dorothyの深セン工場（お見積もりによります）。</p>
+              </div>
+              <dl class="term-rows"><div><dt>売主の義務</dt><dd>指定場所において、買主が受け取れる状態で貨物を引き渡します。</dd></div><div><dt>買主の負担</dt><dd>輸出・輸入通関、主運送、保険（任意）、関税・税金。お見積もりに別段の定めがある場合を除きます。</dd></div><div><dt>リスクの移転</dt><dd>指定場所で貨物を買主の処分に委ねた時点。</dd></div></dl>
+            </article>
+            <article class="term-card reveal">
+              <div class="term-card-head">
+                <span class="term-code" aria-hidden="true">FOB</span>
+                <h3 class="term-name">本船渡し</h3>
+                <p class="term-place">指定積込港：お見積もりに記載の港。</p>
+              </div>
+              <dl class="term-rows"><div><dt>売主の義務</dt><dd>輸出通関を行い、合意した積込港で貨物を本船に積み込みます。</dd></div><div><dt>買主の負担</dt><dd>主運送、保険（任意）、輸入通関、関税・税金。</dd></div><div><dt>リスクの移転</dt><dd>指定積込港で貨物が本船に積み込まれた時点。</dd></div></dl>
+            </article>
+        </div>
+        <p class="term-note reveal">EXW・FOBはIncoterms® 2020に基づきます。お見積もりまたは契約に別段の定めがある場合は、その記載を優先します。</p>
+        <div class="freight-callout reveal">
+          <div class="freight-callout-copy">
+            <p class="freight-callout-label">出荷ごとの見積もり</p>
+            <h3 class="freight-callout-title">運賃はお見積もりによります。</h3>
+            <p class="freight-callout-desc">運賃は出荷ごとに算出します。実重量または容積重量、外箱サイズ、仕向地、サービスレベル、運送会社の追加料金により変動するため、お見積もりに含まれる場合を除き、商品価格には含まれません。</p>
+            <p class="freight-callout-extra">国際宅配便、航空貨物、海上貨物に対応可能です。FCA、CIF、DDPなどの他の取引条件や、お客様指定の運送手配についても、ご相談のうえ書面で確認します。</p>
+            <ul class="freight-modes"><li><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg><span>国際宅配便</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg><span>航空貨物</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-ship"/></svg><span>海上貨物</span></li></ul>
+          </div>
+          <div class="freight-callout-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></div>
+        </div>
+      </div>
+    </section>
+    <section class="svc-section svc-tracking" id="tracking" aria-labelledby="tracking-title">
+      <div class="container">
+        <div class="tracking-grid">
+          <div class="tracking-copy">
+            
+        <header class="svc-section-head reveal">
+          <span class="svc-num" aria-hidden="true">04</span>
+          <div>
+            <p class="svc-kicker">出荷追跡の方法</p>
+            <h2 class="svc-h2" id="tracking-title">ルートの各工程を、<br>確実に確認。</h2>
+          </div>
+        </header>
+            <p class="svc-lead reveal">すべての出荷には追跡可能な輸送記録が伴います。出荷からお届けまで、注文を追う方法をご案内します。</p>
+            <ol class="tracking-steps">
+          <li class="tracking-step reveal">
+            <span class="tracking-step-no" aria-hidden="true">01</span>
+            <div><h3>出荷案内を受け取る</h3><p>運送会社またはフォワーダーが注文を引き受けた後、注文時の連絡窓口へ、運送会社名、追跡番号または送り状番号、利用可能な追跡リンクをお送りします。</p></div>
+          </li>
+          <li class="tracking-step reveal">
+            <span class="tracking-step-no" aria-hidden="true">02</span>
+            <div><h3>運送会社で確認する</h3><p>運送会社またはフォワーダーの公式追跡ページで番号を入力します。航空・海上貨物は、当社が発行する航空貨物の送り状番号または船荷証券番号をご使用ください。</p></div>
+          </li>
+          <li class="tracking-step reveal">
+            <span class="tracking-step-no" aria-hidden="true">03</span>
+            <div><h3>マイルストーンを確認する</h3><p>国際宅配便は細かなスキャン情報が更新されます。航空・海上貨物は倉庫、空港、港湾の節目ごとの更新で、通関中は進捗が止まる場合があります。</p></div>
+          </li>
+          <li class="tracking-step reveal">
+            <span class="tracking-step-no" aria-hidden="true">04</span>
+            <div><h3>追跡が止まったら</h3><p>出荷後の初回スキャンまで24～48時間お待ちください。状況が変わらない場合や、お届けに不備がある場合は、注文番号と追跡番号を添えてご連絡ください。運送会社へ確認します。</p></div>
+          </li>
+            </ol>
+            <div class="tracking-tip reveal">
+              <span class="tracking-tip-label">受入時のご注意</span>
+              <p>お届け内容の確認が終わるまで、外箱、ラベル、梱包明細を保管してください。破損して到着した場合は、外箱の写真を撮影し、できるだけ早くご連絡ください。</p>
+            </div>
+          </div>
+          <aside class="track-panel reveal" aria-label="出荷記録">
+            <div class="track-panel-head">
+              <span>出荷記録</span>
+              <span class="track-panel-badge">イメージ / リアルタイム追跡ではありません</span>
+            </div>
+            <p class="track-panel-title">出荷時にご案内する情報</p>
+            <ul class="track-fields">
+            <li><span class="track-field-no" aria-hidden="true">01</span><div><span class="track-field-label">運送会社 / フォワーダー</span><strong>運送会社名とサービス</strong></div></li>
+            <li><span class="track-field-no" aria-hidden="true">02</span><div><span class="track-field-label">追跡番号 / 送り状番号</span><strong>追跡番号、AWBまたはB/L番号</strong></div></li>
+            <li><span class="track-field-no" aria-hidden="true">03</span><div><span class="track-field-label">追跡リンク</span><strong>公式の追跡ページまたはポータル</strong></div></li>
+            </ul>
+            <ol class="track-route"><li><span class="track-dot" aria-hidden="true"></span><span>出荷済み</span></li><li><span class="track-dot" aria-hidden="true"></span><span>輸送中</span></li><li><span class="track-dot" aria-hidden="true"></span><span>配達完了</span></li></ol>
+            <p class="track-panel-note">表示している節目はイメージです。実際のスキャン情報や対応範囲は、運送会社またはフォワーダー、選択したサービスにより異なります。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <div class="resource-action">
+      <div class="container resource-action-inner">
+        <a class="resource-cta" href="quote-ja.html">
+          <span>見積もりを依頼</span>
+          <span class="resource-cta-icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid-bg" aria-hidden="true"></div>
+    <div class="footer-watermark" aria-hidden="true">DOROTHY</div>
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-brandline">
+            <img class="footer-mark" src="assets/img/dorothy-mark-light.svg" width="64" height="64" alt="">
+            <div class="footer-wordmark">Dorothy<span>.</span></div>
+          </div>
+          <p class="footer-tag">精密を、<span>見える形に<span>。</span></span></p>
+          <p class="footer-blurb">深セン・Fuyongから、すべての基板を検証可能な成果としてお届けします。</p>
+        </div>
+        <div class="footer-col">
+          <h3>サイトを探す</h3>
+          <a href="ja/index.html">ホーム</a>
+<a href="ja/capabilities.html">製造能力</a>
+<a href="ja/industries.html">業界ソリューション</a>
+<a href="ja/factory.html">工場紹介</a>
+<a href="ja/quality.html">品質保証</a>
+<a href="ja/contact.html">お問い合わせ</a>
+<a href="faq-ja.html">FAQ</a>
+<a href="how-it-works-ja.html">ご注文の流れ</a>
+<a href="shipping-ja.html">配送・納期</a>
+<a href="quote-ja.html">見積もり依頼</a>
+        </div>
+        <div class="footer-col">
+          <h3>主要な製造能力</h3>
+          <a href="ja/capabilities.html">高多層・混圧PCB</a>
+          <a href="ja/capabilities.html">HDI・リジッドフレックス</a>
+          <a href="ja/capabilities.html">厚銅・放熱設計</a>
+          <a href="ja/capabilities.html">PCBA一貫製造</a>
+        </div>
+        <div class="footer-col footer-col-cta">
+          <h3>プロジェクトを始める</h3>
+          <a class="footer-big-link" href="ja/contact.html">DFMレビューを予約 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="footer-big-link" href="quote-ja.html">試作の見積もりを依頼 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <p class="footer-location"><span aria-hidden="true">+</span>深セン · Fuyong / 45,000m² 製造拠点</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Dorothy · PCB / PCBA 製造</span>
+        <a class="back-top" href="#top">ページ上部へ <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

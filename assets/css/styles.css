@@ -5155,3 +5155,22 @@ html[lang="zh-CN"] .quality-copy h1 {
     height: 42px;
   }
 }
+
+/* ---------- expanded ten-destination navigation ----------
+   Home pages and the Shipping / Quote service pages carry both new links.
+   FAQ and How It Works keep their original eight-link header unchanged.
+   At 1361–1599px the primary nav fits by trading the duplicated header CTA
+   for the new "Get a Quote" destination; at 1600px+ the CTA returns and the
+   header uses the extra width. The mobile menu below 1361px is unchanged. */
+
+@media (min-width: 1361px) and (max-width: 1599px) {
+  body[data-expanded-nav="true"] .header-cta {
+    display: none;
+  }
+}
+
+@media (min-width: 1600px) {
+  body[data-expanded-nav="true"] .header-inner {
+    width: min(1536px, calc(100% - 2 * var(--gutter)));
+  }
+}

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>見積もり依頼 | Dorothy — PCB・PCBAのお見積もりフォーム</title>
+  <meta name="description" content="DorothyへPCB・PCBAのお見積もりをご依頼ください。数量、層数、基板サイズ、板厚、表面処理、希望納期、Gerberファイルの有無、連絡先メールの8項目。まずは基本情報をお聞かせください。">
+  <meta name="theme-color" content="#0C4D43">
+  <link rel="icon" href="assets/img/dorothy-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/resources.css">
+  <link rel="stylesheet" href="assets/css/service-pages.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top" data-page="quote" data-lang="ja" data-expanded-nav="true">
+  <a class="skip-link" href="#main">メインコンテンツへ移動</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-hdi" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+    <symbol id="i-thermal" viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 9-12h-6l1-8Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11Z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+  </svg>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.1 7.7 7.5 9.5 4.4-1.8 7.5-5 7.5-9.5V6L12 3Z"/><path d="m8.6 12 2.3 2.3 4.5-4.7"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2c3.2 3.5 5.6 6.5 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-3.1 2.4-6.1 5.6-9.6Z"/><path d="M8.9 13.6c.5 1.5 1.7 2.4 3.2 2.4"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9M7.7 5.2l8.6 4.6"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.8 12.3V4.5h7.7l8.7 8.7-7.7 7.7-8.7-8.6Z"/><circle cx="8" cy="8.1" r="1.1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2v5.2l3.4 2"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.8 6.5h11v9.8h-11zM13.8 9.5h3.4l3 3.2v3.6h-6.4z"/><circle cx="7" cy="18" r="1.9"/><circle cx="17" cy="18" r="1.9"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="m21 3-7.3 18-3.2-7.5L3 10.3 21 3Z"/><path d="m10.5 13.5 4.2-4.2"/></symbol>
+    <symbol id="i-ship" viewBox="0 0 24 24"><path d="M4 15.5h16l-2.2 4.5H6.2L4 15.5Z"/><path d="M6.5 15.5V8.8h11v6.7M12 4v11.5M8.5 18.2c1.1 1 2.3 1 3.5 0 1.1 1 2.3 1 3.5 0 1.1 1 2.3 1 3.5 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.6"/><path d="m15.6 15.6 4.8 4.8"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h6.8l5.2 5.2v11.8H6z"/><path d="M12.8 3.5v5.2H18M9 13.2h6M9 16.4h6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7.2 8 5.9 8-5.9"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M3.5 12h17M12 3.3c2.4 2.4 3.7 5.4 3.7 8.7s-1.3 6.3-3.7 8.7c-2.4-2.4-3.7-5.4-3.7-8.7S9.6 5.7 12 3.3Z"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="wordmark" href="ja/index.html" aria-label="Dorothy — ホーム">
+        <img class="wordmark-mark" src="assets/img/dorothy-mark.svg" width="64" height="64" alt="">
+        <span class="wordmark-name">Dorothy<span class="wordmark-dot">.</span></span>
+        <span class="wordmark-meta">PCB / PCBA<br>深セン</span>
+      </a>
+      <nav class="desktop-nav" aria-label="メインナビゲーション">
+        <a href="ja/index.html">ホーム</a>
+<a href="ja/capabilities.html">製造能力</a>
+<a href="ja/industries.html">業界ソリューション</a>
+<a href="ja/factory.html">工場紹介</a>
+<a href="ja/quality.html">品質保証</a>
+<a href="ja/contact.html">お問い合わせ</a>
+<a href="faq-ja.html">FAQ</a>
+<a href="how-it-works-ja.html">ご注文の流れ</a>
+<a href="shipping-ja.html">配送・納期</a>
+<a href="quote-ja.html" class="is-active" aria-current="page">見積もり依頼</a>
+      </nav>
+      <a class="btn btn-primary btn-small header-cta" href="ja/contact.html">
+        <span>DFMレビューを予約</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
+      <div class="lang-switch" role="group" aria-label="言語を選択">
+        <a href="quote-zh.html" lang="zh-CN" hreflang="zh-CN" title="中文 (ZH)" aria-label="中文 (ZH)">中文 ZH</a>
+<a href="quote-en.html" lang="en" hreflang="en" title="English (EN)" aria-label="English (EN)">EN</a>
+<a href="quote-es.html" lang="es" hreflang="es" title="Español (ES)" aria-label="Español (ES)">ES</a>
+<a href="quote-ja.html" lang="ja" hreflang="ja" title="日本語 (JA)" aria-label="日本語 (JA)" aria-current="true">JA</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="ナビゲーションメニューを開く" data-open-label="ナビゲーションメニューを開く" data-close-label="ナビゲーションメニューを閉じる">
+        <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <nav aria-label="モバイルナビゲーション">
+        <a href="ja/index.html">ホーム <span>01</span></a>
+<a href="ja/capabilities.html">製造能力 <span>02</span></a>
+<a href="ja/industries.html">業界ソリューション <span>03</span></a>
+<a href="ja/factory.html">工場紹介 <span>04</span></a>
+<a href="ja/quality.html">品質保証 <span>05</span></a>
+<a href="ja/contact.html">お問い合わせ <span>06</span></a>
+<a href="faq-ja.html">FAQ <span>07</span></a>
+<a href="how-it-works-ja.html">ご注文の流れ <span>08</span></a>
+<a href="shipping-ja.html">配送・納期 <span>09</span></a>
+<a href="quote-ja.html" class="is-active" aria-current="page">見積もり依頼 <span>10</span></a>
+      </nav>
+      <a class="btn btn-primary mobile-nav-cta" href="ja/contact.html">
+        <span>DFMレビューを予約</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
+      <p class="mobile-nav-meta">深セン · Fuyong / 45,000m² 製造拠点</p>
+    </div>
+  </header>
+  <main id="main">
+    <section class="resource-hero svc-hero svc-hero-quote">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container svc-hero-grid">
+        <div class="svc-hero-copy">
+          <p class="resource-eyebrow">お見積もり依頼 / 8つの必須情報</p>
+          <h1>見積もり依頼</h1>
+          <p class="svc-hero-lead">8つの項目だけ。基板の基本仕様、工程のご希望、希望納期をお知らせください。その先のエンジニアリング検討は当社が担当します。</p>
+          <dl class="svc-hero-facts" aria-label="見積もり依頼 | Dorothy — PCB・PCBAのお見積もりフォーム"><div><dt>入力項目</dt><dd>08</dd></div><div><dt>PCB製造能力</dt><dd>2–32層</dd></div><div><dt>一貫した品質体制</dt><dd>試作 → 量産</dd></div></dl>
+        </div>
+        <figure class="svc-hero-figure">
+          <div class="svc-hero-frame">
+            <span class="corner corner-tl" aria-hidden="true"></span>
+            <span class="corner corner-tr" aria-hidden="true"></span>
+            <span class="corner corner-bl" aria-hidden="true"></span>
+            <span class="corner corner-br" aria-hidden="true"></span>
+            <img src="assets/img/industry-consumer.webp" width="1100" height="1100" fetchpriority="high" decoding="async" alt="黒いPCBと金メッキのオーディオ端子を見せる、Khadas ToneオーディオボードとVIM2セットトップボックスの分解実写">
+          </div>
+            <figcaption class="svc-figure-caption">
+              <span><i aria-hidden="true"></i>図 Q1 / オーディオPCBAとセットトップボックス</span>
+              <span>実製品の写真</span>
+            </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="quote-body" aria-labelledby="quote-form-title">
+      <div class="container quote-layout">
+        <aside class="quote-aside reveal">
+          <p class="quote-aside-kicker">ご入力の前に / お見積もりの準備</p>
+          <h2 class="quote-aside-title">明確な情報から、<br>正確なお見積もりへ。</h2>
+          <p class="quote-aside-lead">すべての項目を今日決める必要はありません。分からない項目は「未定・相談したい」をお選びください。積層構成、表面処理、納期はエンジニアが一緒に確認します。</p>
+          <ol class="quote-aside-steps">
+            <li>
+              <span class="quote-aside-no" aria-hidden="true">01</span>
+              <div><h3>基板の基本仕様を伝える</h3><p>数量、層数、外形寸法、板厚は、材料や工程ルートの基本的な方向を決める情報です。</p></div>
+            </li>
+            <li>
+              <span class="quote-aside-no" aria-hidden="true">02</span>
+              <div><h3>表面処理と納期の希望を記す</h3><p>表面処理と希望納期をお知らせいただくと、適切な工程と日程を検討しやすくなります。</p></div>
+            </li>
+            <li>
+              <span class="quote-aside-no" aria-hidden="true">03</span>
+              <div><h3>Gerberの状況を伝える</h3><p>「あり」「なし」のどちらでも構いません。データがそろったら、お問い合わせページからGerberとドリルデータを正式にご送付ください。DFMを開始します。</p></div>
+            </li>
+          </ol>
+          <div class="quote-aside-links">
+            <a class="quote-aside-primary" href="ja/contact.html"><span>お問い合わせページから正式に依頼する</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="quote-aside-secondary" href="shipping-ja.html"><span>配送・納期を見る</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          </div>
+        </aside>
+        <div class="quote-card reveal">
+          <form id="quoteForm" class="qf" novalidate data-messages="{&quot;quantity&quot;:&quot;有効な数量（1以上）を入力してください。&quot;,&quot;layers&quot;:&quot;PCB層数を選択してください。&quot;,&quot;size&quot;:&quot;有効な長さと幅を入力してください。&quot;,&quot;thickness&quot;:&quot;板厚を選択してください。&quot;,&quot;finish&quot;:&quot;表面処理を選択してください。&quot;,&quot;leadtime&quot;:&quot;希望納期を選択してください。&quot;,&quot;gerber&quot;:&quot;Gerberファイルの有無を選択してください。&quot;,&quot;emailRequired&quot;:&quot;連絡先メールアドレスを入力してください。&quot;,&quot;emailInvalid&quot;:&quot;有効なメールアドレスを入力してください（例：name@company.com）。&quot;,&quot;fix&quot;:&quot;入力内容をご確認ください。&quot;,&quot;ready&quot;:&quot;入力内容を確認しました。このページはフロントエンドのプレビューであり、送信・保存は行われません。正式にご依頼いただくには、お問い合わせページへお進みください。&quot;}">
+            <div class="qf-head">
+              <div>
+                <p class="qf-kicker">ご依頼内容 / お見積もりフォーム</p>
+                <h2 class="qf-title" id="quote-form-title">お見積もり情報のご入力</h2>
+              </div>
+              <p class="qf-required">* は必須項目です。</p>
+            </div>
+            <div class="qf-grid">
+            <div class="field qf-field">
+              <label for="q-quantity"><span class="qf-no" aria-hidden="true">01</span><span class="qf-label-text">数量 <span class="req" aria-hidden="true">*</span></span></label>
+              <div class="qf-input-wrap">
+                <input id="q-quantity" name="quantity" type="number" inputmode="numeric" min="1" step="1" placeholder="例：100" autocomplete="off" required aria-describedby="q-quantity-unit q-quantity-error">
+                <span class="qf-unit" id="q-quantity-unit">枚</span>
+              </div>
+              <p class="field-error" id="q-quantity-error" aria-live="polite"></p>
+            </div>
+            <div class="field qf-field">
+              <label for="q-layers"><span class="qf-no" aria-hidden="true">02</span><span class="qf-label-text">PCB層数 <span class="req" aria-hidden="true">*</span></span></label>
+              <div class="select-wrap">
+                <select id="q-layers" name="layers" autocomplete="off" required aria-describedby="q-layers-error">
+                  <option value="" selected disabled>層数を選択</option><option value="2層">2層</option><option value="4層">4層</option><option value="6層">6層</option><option value="8層">8層</option><option value="10層">10層</option><option value="12層">12層</option><option value="16層">16層</option><option value="20層">20層</option><option value="24層">24層</option><option value="32層">32層</option><option value="未定・相談したい">未定・相談したい</option>
+                </select>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+              </div>
+              <p class="field-error" id="q-layers-error" aria-live="polite"></p>
+            </div>
+            <fieldset class="field qf-field qf-size">
+              <legend><span class="qf-no" aria-hidden="true">03</span><span class="qf-label-text">基板サイズ <span class="req" aria-hidden="true">*</span></span></legend>
+              <div class="qf-size-row">
+                <div class="qf-size-box">
+                  <label for="q-length">長さ</label>
+                  <div class="qf-input-wrap">
+                    <input id="q-length" name="length" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="例：100" autocomplete="off" required aria-describedby="q-size-hint q-size-error">
+                    <span class="qf-unit" aria-hidden="true">mm</span>
+                  </div>
+                </div>
+                <span class="qf-times" aria-hidden="true">×</span>
+                <div class="qf-size-box">
+                  <label for="q-width">幅</label>
+                  <div class="qf-input-wrap">
+                    <input id="q-width" name="width" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="例：80" autocomplete="off" required aria-describedby="q-size-hint q-size-error">
+                    <span class="qf-unit" aria-hidden="true">mm</span>
+                  </div>
+                </div>
+              </div>
+              <p class="qf-hint" id="q-size-hint">単板の外形寸法（mm）。</p>
+              <p class="field-error" id="q-size-error" aria-live="polite"></p>
+            </fieldset>
+            <div class="field qf-field">
+              <label for="q-thickness"><span class="qf-no" aria-hidden="true">04</span><span class="qf-label-text">板厚 <span class="req" aria-hidden="true">*</span></span></label>
+              <div class="select-wrap">
+                <select id="q-thickness" name="thickness" autocomplete="off" required aria-describedby="q-thickness-error">
+                  <option value="" selected disabled>板厚を選択</option><option value="0.4 mm">0.4 mm</option><option value="0.6 mm">0.6 mm</option><option value="0.8 mm">0.8 mm</option><option value="1.0 mm">1.0 mm</option><option value="1.2 mm">1.2 mm</option><option value="1.6 mm">1.6 mm</option><option value="2.0 mm">2.0 mm</option><option value="2.5 mm">2.5 mm</option><option value="3.0 mm">3.0 mm</option><option value="3.2 mm">3.2 mm</option><option value="未定・相談したい">未定・相談したい</option>
+                </select>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+              </div>
+              <p class="field-error" id="q-thickness-error" aria-live="polite"></p>
+            </div>
+            <div class="field qf-field">
+              <label for="q-finish"><span class="qf-no" aria-hidden="true">05</span><span class="qf-label-text">表面処理 <span class="req" aria-hidden="true">*</span></span></label>
+              <div class="select-wrap">
+                <select id="q-finish" name="finish" autocomplete="off" required aria-describedby="q-finish-error">
+                  <option value="" selected disabled>表面処理を選択</option><option value="鉛フリーHASL">鉛フリーHASL</option><option value="ENIG（無電解金めっき）">ENIG（無電解金めっき）</option><option value="OSP">OSP</option><option value="無電解銀めっき">無電解銀めっき</option><option value="無電解スズめっき">無電解スズめっき</option><option value="ハードゴールド（金手指）">ハードゴールド（金手指）</option><option value="未定・相談したい">未定・相談したい</option>
+                </select>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+              </div>
+              <p class="field-error" id="q-finish-error" aria-live="polite"></p>
+            </div>
+            <div class="field qf-field">
+              <label for="q-leadtime"><span class="qf-no" aria-hidden="true">06</span><span class="qf-label-text">希望納期 <span class="req" aria-hidden="true">*</span></span></label>
+              <div class="select-wrap">
+                <select id="q-leadtime" name="leadtime" autocomplete="off" required aria-describedby="q-leadtime-error">
+                  <option value="" selected disabled>希望納期を選択</option><option value="標準納期（見積書どおり）">標準納期（見積書どおり）</option><option value="短納期（最速を希望）">短納期（最速を希望）</option><option value="相談可（最適な日程を提案してほしい）">相談可（最適な日程を提案してほしい）</option>
+                </select>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+              </div>
+              <p class="field-error" id="q-leadtime-error" aria-live="polite"></p>
+            </div>
+            <fieldset class="field qf-field qf-gerber">
+              <legend><span class="qf-no" aria-hidden="true">07</span><span class="qf-label-text">Gerberファイルの有無 <span class="req" aria-hidden="true">*</span></span></legend>
+              <div class="qf-radio-row">
+                <label class="qf-radio"><input type="radio" name="gerber" value="あり" required aria-describedby="q-gerber-hint q-gerber-error"><span>あり</span></label><label class="qf-radio"><input type="radio" name="gerber" value="なし" required aria-describedby="q-gerber-hint q-gerber-error"><span>なし</span></label><label class="qf-radio"><input type="radio" name="gerber" value="まだない（準備可能）" required aria-describedby="q-gerber-hint q-gerber-error"><span>まだない（準備可能）</span></label>
+              </div>
+              <p class="qf-hint" id="q-gerber-hint">状態をお知らせください。このページではファイルをアップロードしません。</p>
+              <p class="field-error" id="q-gerber-error" aria-live="polite"></p>
+            </fieldset>
+            <div class="field qf-field qf-email">
+              <label for="q-email"><span class="qf-no" aria-hidden="true">08</span><span class="qf-label-text">連絡先メール <span class="req" aria-hidden="true">*</span></span></label>
+              <input id="q-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="name@company.com" required aria-describedby="q-email-hint q-email-error">
+              <p class="qf-hint" id="q-email-hint">プロジェクトのご連絡に使用するメールアドレスです。</p>
+              <p class="field-error" id="q-email-error" aria-live="polite"></p>
+            </div>
+            </div>
+            <div class="qf-actions">
+              <button class="btn btn-primary qf-submit" type="submit">
+                <span>見積もりを依頼する</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+              <p class="qf-demo-note">このページはフロントエンドのプレビューです。入力内容はブラウザ内で確認するだけで、送信・アップロード・保存はされません。</p>
+            </div>
+            <p class="qf-status" id="quoteStatus" role="status" aria-live="polite" tabindex="-1"></p>
+            <a class="qf-confirm-link" id="quoteContactLink" href="ja/contact.html" hidden><span>お問い合わせページで正式に依頼する</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </form>
+        </div>
+      </div>
+    </section>
+    <div class="resource-action">
+      <div class="container resource-action-inner">
+        <a class="resource-cta" href="ja/contact.html">
+          <span>お問い合わせ</span>
+          <span class="resource-cta-icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid-bg" aria-hidden="true"></div>
+    <div class="footer-watermark" aria-hidden="true">DOROTHY</div>
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-brandline">
+            <img class="footer-mark" src="assets/img/dorothy-mark-light.svg" width="64" height="64" alt="">
+            <div class="footer-wordmark">Dorothy<span>.</span></div>
+          </div>
+          <p class="footer-tag">精密を、<span>見える形に<span>。</span></span></p>
+          <p class="footer-blurb">深セン・Fuyongから、すべての基板を検証可能な成果としてお届けします。</p>
+        </div>
+        <div class="footer-col">
+          <h3>サイトを探す</h3>
+          <a href="ja/index.html">ホーム</a>
+<a href="ja/capabilities.html">製造能力</a>
+<a href="ja/industries.html">業界ソリューション</a>
+<a href="ja/factory.html">工場紹介</a>
+<a href="ja/quality.html">品質保証</a>
+<a href="ja/contact.html">お問い合わせ</a>
+<a href="faq-ja.html">FAQ</a>
+<a href="how-it-works-ja.html">ご注文の流れ</a>
+<a href="shipping-ja.html">配送・納期</a>
+<a href="quote-ja.html">見積もり依頼</a>
+        </div>
+        <div class="footer-col">
+          <h3>主要な製造能力</h3>
+          <a href="ja/capabilities.html">高多層・混圧PCB</a>
+          <a href="ja/capabilities.html">HDI・リジッドフレックス</a>
+          <a href="ja/capabilities.html">厚銅・放熱設計</a>
+          <a href="ja/capabilities.html">PCBA一貫製造</a>
+        </div>
+        <div class="footer-col footer-col-cta">
+          <h3>プロジェクトを始める</h3>
+          <a class="footer-big-link" href="ja/contact.html">DFMレビューを予約 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="footer-big-link" href="quote-ja.html">試作の見積もりを依頼 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <p class="footer-location"><span aria-hidden="true">+</span>深セン · Fuyong / 45,000m² 製造拠点</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Dorothy · PCB / PCBA 製造</span>
+        <a class="back-top" href="#top">ページ上部へ <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/service-pages.js" defer></script>
+</body>
+</html>

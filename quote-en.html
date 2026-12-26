@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get a Quote | Dorothy — PCB &amp; PCBA Quote Request</title>
+  <meta name="description" content="Request a PCB or PCBA quote from Dorothy. Share quantity, layers, board size, thickness, surface finish, desired lead time, Gerber availability and your contact email — eight fields, one clear start.">
+  <meta name="theme-color" content="#0C4D43">
+  <link rel="icon" href="assets/img/dorothy-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/resources.css">
+  <link rel="stylesheet" href="assets/css/service-pages.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top" data-page="quote" data-lang="en" data-expanded-nav="true">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-hdi" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+    <symbol id="i-thermal" viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 9-12h-6l1-8Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11Z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+  </svg>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.1 7.7 7.5 9.5 4.4-1.8 7.5-5 7.5-9.5V6L12 3Z"/><path d="m8.6 12 2.3 2.3 4.5-4.7"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2c3.2 3.5 5.6 6.5 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-3.1 2.4-6.1 5.6-9.6Z"/><path d="M8.9 13.6c.5 1.5 1.7 2.4 3.2 2.4"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9M7.7 5.2l8.6 4.6"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.8 12.3V4.5h7.7l8.7 8.7-7.7 7.7-8.7-8.6Z"/><circle cx="8" cy="8.1" r="1.1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2v5.2l3.4 2"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.8 6.5h11v9.8h-11zM13.8 9.5h3.4l3 3.2v3.6h-6.4z"/><circle cx="7" cy="18" r="1.9"/><circle cx="17" cy="18" r="1.9"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="m21 3-7.3 18-3.2-7.5L3 10.3 21 3Z"/><path d="m10.5 13.5 4.2-4.2"/></symbol>
+    <symbol id="i-ship" viewBox="0 0 24 24"><path d="M4 15.5h16l-2.2 4.5H6.2L4 15.5Z"/><path d="M6.5 15.5V8.8h11v6.7M12 4v11.5M8.5 18.2c1.1 1 2.3 1 3.5 0 1.1 1 2.3 1 3.5 0 1.1 1 2.3 1 3.5 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.6"/><path d="m15.6 15.6 4.8 4.8"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h6.8l5.2 5.2v11.8H6z"/><path d="M12.8 3.5v5.2H18M9 13.2h6M9 16.4h6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7.2 8 5.9 8-5.9"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M3.5 12h17M12 3.3c2.4 2.4 3.7 5.4 3.7 8.7s-1.3 6.3-3.7 8.7c-2.4-2.4-3.7-5.4-3.7-8.7S9.6 5.7 12 3.3Z"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html" aria-label="Dorothy — home">
+        <img class="wordmark-mark" src="assets/img/dorothy-mark.svg" width="64" height="64" alt="">
+        <span class="wordmark-name">Dorothy<span class="wordmark-dot">.</span></span>
+        <span class="wordmark-meta">PCB / PCBA<br>SHENZHEN</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+<a href="capabilities.html">Capabilities</a>
+<a href="industries.html">Industries</a>
+<a href="factory.html">Factory</a>
+<a href="quality.html">Quality</a>
+<a href="contact.html">Contact</a>
+<a href="faq-en.html">FAQ</a>
+<a href="how-it-works-en.html">How It Works</a>
+<a href="shipping-en.html">Shipping & Delivery</a>
+<a href="quote-en.html" class="is-active" aria-current="page">Get a Quote</a>
+      </nav>
+      <a class="btn btn-primary btn-small header-cta" href="contact.html">
+        <span>Book a DFM Review</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Choose language">
+        <a href="quote-zh.html" lang="zh-CN" hreflang="zh-CN" title="中文 (ZH)" aria-label="中文 (ZH)">中文 ZH</a>
+<a href="quote-en.html" lang="en" hreflang="en" title="English (EN)" aria-label="English (EN)" aria-current="true">EN</a>
+<a href="quote-es.html" lang="es" hreflang="es" title="Español (ES)" aria-label="Español (ES)">ES</a>
+<a href="quote-ja.html" lang="ja" hreflang="ja" title="日本語 (JA)" aria-label="日本語 (JA)">JA</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open navigation menu" data-open-label="Open navigation menu" data-close-label="Close navigation menu">
+        <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <nav aria-label="Mobile navigation">
+        <a href="index.html">Home <span>01</span></a>
+<a href="capabilities.html">Capabilities <span>02</span></a>
+<a href="industries.html">Industries <span>03</span></a>
+<a href="factory.html">Factory <span>04</span></a>
+<a href="quality.html">Quality <span>05</span></a>
+<a href="contact.html">Contact <span>06</span></a>
+<a href="faq-en.html">FAQ <span>07</span></a>
+<a href="how-it-works-en.html">How It Works <span>08</span></a>
+<a href="shipping-en.html">Shipping & Delivery <span>09</span></a>
+<a href="quote-en.html" class="is-active" aria-current="page">Get a Quote <span>10</span></a>
+      </nav>
+      <a class="btn btn-primary mobile-nav-cta" href="contact.html">
+        <span>Book a DFM Review</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
+      <p class="mobile-nav-meta">Shenzhen · Fuyong / 45,000 m² manufacturing base</p>
+    </div>
+  </header>
+  <main id="main">
+    <section class="resource-hero svc-hero svc-hero-quote">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container svc-hero-grid">
+        <div class="svc-hero-copy">
+          <p class="resource-eyebrow">REQUEST FOR QUOTATION / 8 ESSENTIALS</p>
+          <h1>Get a Quote</h1>
+          <p class="svc-hero-lead">Eight quick details. Tell us the board basics, process preferences and timing — we’ll take it from there.</p>
+          <dl class="svc-hero-facts" aria-label="Get a Quote | Dorothy — PCB &amp; PCBA Quote Request"><div><dt>fields to complete</dt><dd>08</dd></div><div><dt>PCB layer capability</dt><dd>2–32L</dd></div><div><dt>one quality system</dt><dd>PROTOTYPE → VOLUME</dd></div></dl>
+        </div>
+        <figure class="svc-hero-figure">
+          <div class="svc-hero-frame">
+            <span class="corner corner-tl" aria-hidden="true"></span>
+            <span class="corner corner-tr" aria-hidden="true"></span>
+            <span class="corner corner-bl" aria-hidden="true"></span>
+            <span class="corner corner-br" aria-hidden="true"></span>
+            <img src="assets/img/industry-consumer.webp" width="1100" height="1100" fetchpriority="high" decoding="async" alt="Khadas Tone audio board and VIM2 set-top-box teardown with a black PCB and gold-plated audio connectors">
+          </div>
+            <figcaption class="svc-figure-caption">
+              <span><i aria-hidden="true"></i>FIG. Q1 / AUDIO PCBA &amp; SET-TOP BOX</span>
+              <span>REAL PRODUCT PHOTO</span>
+            </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="quote-body" aria-labelledby="quote-form-title">
+      <div class="container quote-layout">
+        <aside class="quote-aside reveal">
+          <p class="quote-aside-kicker">BEFORE YOU BEGIN / RFQ PREP</p>
+          <h2 class="quote-aside-title">A better quote starts with clear inputs.</h2>
+          <p class="quote-aside-lead">You do not need every answer today. Choose “Not sure / advise me” where needed — an engineer can confirm the stack-up, finish and schedule with you.</p>
+          <ol class="quote-aside-steps">
+            <li>
+              <span class="quote-aside-no" aria-hidden="true">01</span>
+              <div><h3>Describe the board</h3><p>Quantity, layer count, outline and thickness set the basic direction for materials and process route.</p></div>
+            </li>
+            <li>
+              <span class="quote-aside-no" aria-hidden="true">02</span>
+              <div><h3>Flag finish and timing</h3><p>Surface finish and desired lead time help the team cost the right process and plan the schedule.</p></div>
+            </li>
+            <li>
+              <span class="quote-aside-no" aria-hidden="true">03</span>
+              <div><h3>Tell us about Gerber</h3><p>Yes or no is enough for now. When files are ready, send Gerber and drill data through the Contact page to start DFM.</p></div>
+            </li>
+          </ol>
+          <div class="quote-aside-links">
+            <a class="quote-aside-primary" href="contact.html"><span>Send a formal RFQ on the Contact page</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="quote-aside-secondary" href="shipping-en.html"><span>Read Shipping &amp; Delivery</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          </div>
+        </aside>
+        <div class="quote-card reveal">
+          <form id="quoteForm" class="qf" novalidate data-messages="{&quot;quantity&quot;:&quot;Enter a valid quantity (at least 1).&quot;,&quot;layers&quot;:&quot;Select the PCB layer count.&quot;,&quot;size&quot;:&quot;Enter a valid length and width.&quot;,&quot;thickness&quot;:&quot;Select the board thickness.&quot;,&quot;finish&quot;:&quot;Select a surface finish.&quot;,&quot;leadtime&quot;:&quot;Select your desired lead time.&quot;,&quot;gerber&quot;:&quot;Select your Gerber file status.&quot;,&quot;emailRequired&quot;:&quot;Enter your contact email.&quot;,&quot;emailInvalid&quot;:&quot;Enter a valid email address, e.g. name@company.com.&quot;,&quot;fix&quot;:&quot;Please review the highlighted fields before continuing.&quot;,&quot;ready&quot;:&quot;Your details are complete. This is a front-end preview, so nothing has been sent or stored. To send a formal RFQ, continue to the Contact page.&quot;}">
+            <div class="qf-head">
+              <div>
+                <p class="qf-kicker">PROJECT BRIEF / QUOTE FORM</p>
+                <h2 class="qf-title" id="quote-form-title">Build your quote request</h2>
+              </div>
+              <p class="qf-required">Fields marked * are required.</p>
+            </div>
+            <div class="qf-grid">
+            <div class="field qf-field">
+              <label for="q-quantity"><span class="qf-no" aria-hidden="true">01</span><span class="qf-label-text">Quantity <span class="req" aria-hidden="true">*</span></span></label>
+              <div class="qf-input-wrap">
+                <input id="q-quantity" name="quantity" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 100" autocomplete="off" required aria-describedby="q-quantity-unit q-quantity-error">
+                <span class="qf-unit" id="q-quantity-unit">pcs</span>
+              </div>
+              <p class="field-error" id="q-quantity-error" aria-live="polite"></p>
+            </div>
+            <div class="field qf-field">
+              <label for="q-layers"><span class="qf-no" aria-hidden="true">02</span><span class="qf-label-text">PCB layers <span class="req" aria-hidden="true">*</span></span></label>
+              <div class="select-wrap">
+                <select id="q-layers" name="layers" autocomplete="off" required aria-describedby="q-layers-error">
+                  <option value="" selected disabled>Select layer count</option><option value="2 layers">2 layers</option><option value="4 layers">4 layers</option><option value="6 layers">6 layers</option><option value="8 layers">8 layers</option><option value="10 layers">10 layers</option><option value="12 layers">12 layers</option><option value="16 layers">16 layers</option><option value="20 layers">20 layers</option><option value="24 layers">24 layers</option><option value="32 layers">32 layers</option><option value="Not sure / advise me">Not sure / advise me</option>
+                </select>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+              </div>
+              <p class="field-error" id="q-layers-error" aria-live="polite"></p>
+            </div>
+            <fieldset class="field qf-field qf-size">
+              <legend><span class="qf-no" aria-hidden="true">03</span><span class="qf-label-text">Board size <span class="req" aria-hidden="true">*</span></span></legend>
+              <div class="qf-size-row">
+                <div class="qf-size-box">
+                  <label for="q-length">Length</label>
+                  <div class="qf-input-wrap">
+                    <input id="q-length" name="length" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="e.g. 100" autocomplete="off" required aria-describedby="q-size-hint q-size-error">
+                    <span class="qf-unit" aria-hidden="true">mm</span>
+                  </div>
+                </div>
+                <span class="qf-times" aria-hidden="true">×</span>
+                <div class="qf-size-box">
+                  <label for="q-width">Width</label>
+                  <div class="qf-input-wrap">
+                    <input id="q-width" name="width" type="number" inputmode="decimal" min="0.1" step="0.1" placeholder="e.g. 80" autocomplete="off" required aria-describedby="q-size-hint q-size-error">
+                    <span class="qf-unit" aria-hidden="true">mm</span>
+                  </div>
+                </div>
+              </div>
+              <p class="qf-hint" id="q-size-hint">Single-board outline, in millimetres.</p>
+              <p class="field-error" id="q-size-error" aria-live="polite"></p>
+            </fieldset>
+            <div class="field qf-field">
+              <label for="q-thickness"><span class="qf-no" aria-hidden="true">04</span><span class="qf-label-text">Board thickness <span class="req" aria-hidden="true">*</span></span></label>
+              <div class="select-wrap">
+                <select id="q-thickness" name="thickness" autocomplete="off" required aria-describedby="q-thickness-error">
+                  <option value="" selected disabled>Select thickness</option><option value="0.4 mm">0.4 mm</option><option value="0.6 mm">0.6 mm</option><option value="0.8 mm">0.8 mm</option><option value="1.0 mm">1.0 mm</option><option value="1.2 mm">1.2 mm</option><option value="1.6 mm">1.6 mm</option><option value="2.0 mm">2.0 mm</option><option value="2.5 mm">2.5 mm</option><option value="3.0 mm">3.0 mm</option><option value="3.2 mm">3.2 mm</option><option value="Not sure / advise me">Not sure / advise me</option>
+                </select>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+              </div>
+              <p class="field-error" id="q-thickness-error" aria-live="polite"></p>
+            </div>
+            <div class="field qf-field">
+              <label for="q-finish"><span class="qf-no" aria-hidden="true">05</span><span class="qf-label-text">Surface finish <span class="req" aria-hidden="true">*</span></span></label>
+              <div class="select-wrap">
+                <select id="q-finish" name="finish" autocomplete="off" required aria-describedby="q-finish-error">
+                  <option value="" selected disabled>Select finish</option><option value="Lead-free HASL">Lead-free HASL</option><option value="ENIG (electroless nickel immersion gold)">ENIG (electroless nickel immersion gold)</option><option value="OSP">OSP</option><option value="Immersion silver">Immersion silver</option><option value="Immersion tin">Immersion tin</option><option value="Hard gold (gold fingers)">Hard gold (gold fingers)</option><option value="Not sure / advise me">Not sure / advise me</option>
+                </select>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+              </div>
+              <p class="field-error" id="q-finish-error" aria-live="polite"></p>
+            </div>
+            <div class="field qf-field">
+              <label for="q-leadtime"><span class="qf-no" aria-hidden="true">06</span><span class="qf-label-text">Desired lead time <span class="req" aria-hidden="true">*</span></span></label>
+              <div class="select-wrap">
+                <select id="q-leadtime" name="leadtime" autocomplete="off" required aria-describedby="q-leadtime-error">
+                  <option value="" selected disabled>Select timing</option><option value="Standard — as quoted">Standard — as quoted</option><option value="Expedited — earliest possible">Expedited — earliest possible</option><option value="Flexible — advise the best schedule">Flexible — advise the best schedule</option>
+                </select>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+              </div>
+              <p class="field-error" id="q-leadtime-error" aria-live="polite"></p>
+            </div>
+            <fieldset class="field qf-field qf-gerber">
+              <legend><span class="qf-no" aria-hidden="true">07</span><span class="qf-label-text">Gerber files available? <span class="req" aria-hidden="true">*</span></span></legend>
+              <div class="qf-radio-row">
+                <label class="qf-radio"><input type="radio" name="gerber" value="Yes" required aria-describedby="q-gerber-hint q-gerber-error"><span>Yes</span></label><label class="qf-radio"><input type="radio" name="gerber" value="No" required aria-describedby="q-gerber-hint q-gerber-error"><span>No</span></label><label class="qf-radio"><input type="radio" name="gerber" value="Not yet — can prepare" required aria-describedby="q-gerber-hint q-gerber-error"><span>Not yet — can prepare</span></label>
+              </div>
+              <p class="qf-hint" id="q-gerber-hint">Just tell us the status; nothing is uploaded on this page.</p>
+              <p class="field-error" id="q-gerber-error" aria-live="polite"></p>
+            </fieldset>
+            <div class="field qf-field qf-email">
+              <label for="q-email"><span class="qf-no" aria-hidden="true">08</span><span class="qf-label-text">Contact email <span class="req" aria-hidden="true">*</span></span></label>
+              <input id="q-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="name@company.com" required aria-describedby="q-email-hint q-email-error">
+              <p class="qf-hint" id="q-email-hint">We’ll use this address for the project conversation.</p>
+              <p class="field-error" id="q-email-error" aria-live="polite"></p>
+            </div>
+            </div>
+            <div class="qf-actions">
+              <button class="btn btn-primary qf-submit" type="submit">
+                <span>Submit quote request</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+              </button>
+              <p class="qf-demo-note">Front-end preview only: your answers are checked in this browser and are not sent, uploaded or stored on any server.</p>
+            </div>
+            <p class="qf-status" id="quoteStatus" role="status" aria-live="polite" tabindex="-1"></p>
+            <a class="qf-confirm-link" id="quoteContactLink" href="contact.html" hidden><span>Continue to Contact to send a formal RFQ</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </form>
+        </div>
+      </div>
+    </section>
+    <div class="resource-action">
+      <div class="container resource-action-inner">
+        <a class="resource-cta" href="contact.html">
+          <span>Contact us</span>
+          <span class="resource-cta-icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid-bg" aria-hidden="true"></div>
+    <div class="footer-watermark" aria-hidden="true">DOROTHY</div>
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-brandline">
+            <img class="footer-mark" src="assets/img/dorothy-mark-light.svg" width="64" height="64" alt="">
+            <div class="footer-wordmark">Dorothy<span>.</span></div>
+          </div>
+          <p class="footer-tag">Precision, <span>made visible<span>.</span></span></p>
+          <p class="footer-blurb">From Fuyong, Shenzhen — every board built as a verifiable delivery.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <a href="index.html">Home</a>
+<a href="capabilities.html">Capabilities</a>
+<a href="industries.html">Industries</a>
+<a href="factory.html">Factory</a>
+<a href="quality.html">Quality</a>
+<a href="contact.html">Contact</a>
+<a href="faq-en.html">FAQ</a>
+<a href="how-it-works-en.html">How It Works</a>
+<a href="shipping-en.html">Shipping & Delivery</a>
+<a href="quote-en.html">Get a Quote</a>
+        </div>
+        <div class="footer-col">
+          <h3>Core capabilities</h3>
+          <a href="capabilities.html">High-Layer &amp; Hybrid PCBs</a>
+          <a href="capabilities.html">HDI &amp; Rigid-Flex</a>
+          <a href="capabilities.html">Heavy Copper &amp; Thermal</a>
+          <a href="capabilities.html">Turnkey PCBA</a>
+        </div>
+        <div class="footer-col footer-col-cta">
+          <h3>Start a project</h3>
+          <a class="footer-big-link" href="contact.html">Book a DFM Review <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="footer-big-link" href="quote-en.html">Request a Prototype Quote <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <p class="footer-location"><span aria-hidden="true">+</span>Shenzhen · Fuyong / 45,000 m² manufacturing base</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Dorothy · PCB / PCBA manufacturing</span>
+        <a class="back-top" href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/service-pages.js" defer></script>
+</body>
+</html>

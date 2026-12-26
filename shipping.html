@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>运输与交期｜Dorothy — 包装、交期、运费与物流追踪</title>
+  <meta name="description" content="了解 Dorothy 如何包装 PCB、如何规划打样与量产交期、EXW 与 FOB 运费贸易条款，以及如何查询物流。最终交期与运费以报价单为准。">
+  <meta name="theme-color" content="#0C4D43">
+  <link rel="canonical" href="shipping-zh.html">
+  <link rel="icon" href="assets/img/dorothy-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/resources.css">
+  <link rel="stylesheet" href="assets/css/service-pages.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body id="top" data-page="shipping" data-lang="zh" data-expanded-nav="true">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-hdi" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+    <symbol id="i-thermal" viewBox="0 0 24 24"><path d="M13 2 5 13h6l-1 9 9-12h-6l1-8Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11Z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+  </svg>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.1 7.7 7.5 9.5 4.4-1.8 7.5-5 7.5-9.5V6L12 3Z"/><path d="m8.6 12 2.3 2.3 4.5-4.7"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2c3.2 3.5 5.6 6.5 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-3.1 2.4-6.1 5.6-9.6Z"/><path d="M8.9 13.6c.5 1.5 1.7 2.4 3.2 2.4"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5v-9Z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9M7.7 5.2l8.6 4.6"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.8 12.3V4.5h7.7l8.7 8.7-7.7 7.7-8.7-8.6Z"/><circle cx="8" cy="8.1" r="1.1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2v5.2l3.4 2"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.8 6.5h11v9.8h-11zM13.8 9.5h3.4l3 3.2v3.6h-6.4z"/><circle cx="7" cy="18" r="1.9"/><circle cx="17" cy="18" r="1.9"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="m21 3-7.3 18-3.2-7.5L3 10.3 21 3Z"/><path d="m10.5 13.5 4.2-4.2"/></symbol>
+    <symbol id="i-ship" viewBox="0 0 24 24"><path d="M4 15.5h16l-2.2 4.5H6.2L4 15.5Z"/><path d="M6.5 15.5V8.8h11v6.7M12 4v11.5M8.5 18.2c1.1 1 2.3 1 3.5 0 1.1 1 2.3 1 3.5 0 1.1 1 2.3 1 3.5 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.6"/><path d="m15.6 15.6 4.8 4.8"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h6.8l5.2 5.2v11.8H6z"/><path d="M12.8 3.5v5.2H18M9 13.2h6M9 16.4h6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7.2 8 5.9 8-5.9"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M3.5 12h17M12 3.3c2.4 2.4 3.7 5.4 3.7 8.7s-1.3 6.3-3.7 8.7c-2.4-2.4-3.7-5.4-3.7-8.7S9.6 5.7 12 3.3Z"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="wordmark" href="zh/index.html" aria-label="Dorothy — 首页">
+        <img class="wordmark-mark" src="assets/img/dorothy-mark.svg" width="64" height="64" alt="">
+        <span class="wordmark-name">Dorothy<span class="wordmark-dot">.</span></span>
+        <span class="wordmark-meta">PCB / PCBA<br>深圳</span>
+      </a>
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="zh/index.html">首页</a>
+<a href="zh/capabilities.html">制造能力</a>
+<a href="zh/industries.html">行业方案</a>
+<a href="zh/factory.html">工厂实景</a>
+<a href="zh/quality.html">品质追溯</a>
+<a href="zh/contact.html">联系我们</a>
+<a href="faq-zh.html">常见问题</a>
+<a href="how-it-works-zh.html">合作流程</a>
+<a href="shipping-zh.html" class="is-active" aria-current="page">运输与交期</a>
+<a href="quote-zh.html">获取报价</a>
+      </nav>
+      <a class="btn btn-primary btn-small header-cta" href="zh/contact.html">
+        <span>预约 DFM 评审</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
+      <div class="lang-switch" role="group" aria-label="选择语言">
+        <a href="shipping-zh.html" lang="zh-CN" hreflang="zh-CN" title="中文 (ZH)" aria-label="中文 (ZH)" aria-current="true">中文 ZH</a>
+<a href="shipping-en.html" lang="en" hreflang="en" title="English (EN)" aria-label="English (EN)">EN</a>
+<a href="shipping-es.html" lang="es" hreflang="es" title="Español (ES)" aria-label="Español (ES)">ES</a>
+<a href="shipping-ja.html" lang="ja" hreflang="ja" title="日本語 (JA)" aria-label="日本語 (JA)">JA</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="打开导航菜单" data-open-label="打开导航菜单" data-close-label="关闭导航菜单">
+        <svg class="icon icon-open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <nav aria-label="移动端导航">
+        <a href="zh/index.html">首页 <span>01</span></a>
+<a href="zh/capabilities.html">制造能力 <span>02</span></a>
+<a href="zh/industries.html">行业方案 <span>03</span></a>
+<a href="zh/factory.html">工厂实景 <span>04</span></a>
+<a href="zh/quality.html">品质追溯 <span>05</span></a>
+<a href="zh/contact.html">联系我们 <span>06</span></a>
+<a href="faq-zh.html">常见问题 <span>07</span></a>
+<a href="how-it-works-zh.html">合作流程 <span>08</span></a>
+<a href="shipping-zh.html" class="is-active" aria-current="page">运输与交期 <span>09</span></a>
+<a href="quote-zh.html">获取报价 <span>10</span></a>
+      </nav>
+      <a class="btn btn-primary mobile-nav-cta" href="zh/contact.html">
+        <span>预约 DFM 评审</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+      </a>
+      <p class="mobile-nav-meta">深圳 · 福永 / 45,000㎡ 智造基地</p>
+    </div>
+  </header>
+  <main id="main">
+    <section class="resource-hero svc-hero svc-hero-shipping">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container svc-hero-grid">
+        <div class="svc-hero-copy">
+          <p class="resource-eyebrow">物流与交付 / 从我们的产线到您的产线</p>
+          <h1>运输与交期</h1>
+          <p class="svc-hero-lead">从防静电包装、打样与量产周期，到 EXW / FOB 贸易条款和物流追踪——把每一次交付的细节说清楚。</p>
+          <dl class="svc-hero-facts" aria-label="运输与交期｜Dorothy — 包装、交期、运费与物流追踪"><div><dt>指引章节</dt><dd>04</dd></div><div><dt>贸易条款</dt><dd>EXW · FOB</dd></div><div><dt>发货地</dt><dd>深圳</dd></div></dl>
+        </div>
+        <figure class="svc-hero-figure">
+          <div class="svc-hero-frame">
+            <span class="corner corner-tl" aria-hidden="true"></span>
+            <span class="corner corner-tr" aria-hidden="true"></span>
+            <span class="corner corner-bl" aria-hidden="true"></span>
+            <span class="corner corner-br" aria-hidden="true"></span>
+            <img src="assets/img/cap-highlayer.webp" width="801" height="565" fetchpriority="high" decoding="async" alt="一摞带金色焊盘的绿色高多层裸板，等待包装">
+              <span class="svc-hero-badge"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>出口防护包装</span></span>
+          </div>
+            <figcaption class="svc-figure-caption">
+              <span><i aria-hidden="true"></i>图 S1 / 裸板叠层实拍</span>
+              <span>真实产品实拍</span>
+            </figcaption>
+        </figure>
+      </div>
+    </section>
+    <nav class="ship-index" aria-label="运输与交期页面目录">
+      <div class="container ship-index-inner">
+        <p class="ship-index-label">本页内容 / 04</p>
+        <ol class="ship-index-list">
+          <li>
+            <a class="ship-index-link" href="#packaging">
+              <span class="ship-index-no" aria-hidden="true">01</span>
+              <span><strong>产品包装</strong><small>防静电、防潮与缓冲保护</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="ship-index-link" href="#lead-time">
+              <span class="ship-index-no" aria-hidden="true">02</span>
+              <span><strong>交期说明</strong><small>打样与批量的规划周期</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="ship-index-link" href="#freight">
+              <span class="ship-index-no" aria-hidden="true">03</span>
+              <span><strong>运费与贸易条款</strong><small>EXW、FOB 与报价约定</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="ship-index-link" href="#tracking">
+              <span class="ship-index-no" aria-hidden="true">04</span>
+              <span><strong>物流追踪方式</strong><small>如何跟进您的订单</small></span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </nav>
+    <section class="svc-section svc-packaging" id="packaging" aria-labelledby="packaging-title">
+      <div class="container">
+        <div class="svc-split svc-split-packaging">
+          <div class="svc-copy">
+        <header class="svc-section-head reveal">
+          <span class="svc-num" aria-hidden="true">01</span>
+          <div>
+            <p class="svc-kicker">产品包装</p>
+            <h2 class="svc-h2" id="packaging-title">为整个旅程，<br>做好防护。</h2>
+          </div>
+        </header>
+            <p class="svc-lead reveal">电路板是精密零件，不是普通货品。标准出口包装从静电、潮气和机械冲击三方面保护每一块板，并清晰标识每一箱，方便到货验收。</p>
+            <ul class="pack-points">
+              <li class="pack-point reveal">
+                <span class="pack-point-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+                <div>
+                  <h3>防静电保护</h3>
+                  <p>PCB 与 PCBA 在防静电区域内操作，并使用防静电材料包装，保护裸露焊盘、走线与元器件。</p>
+                </div>
+              </li>
+              <li class="pack-point reveal">
+                <span class="pack-point-icon"><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg></span>
+                <div>
+                  <h3>防潮阻隔</h3>
+                  <p>标准出口包装采用防潮袋，配合干燥剂与湿度指示卡，降低运输过程中的氧化与分层风险。</p>
+                </div>
+              </li>
+              <li class="pack-point reveal">
+                <span class="pack-point-icon"><svg class="icon" aria-hidden="true"><use href="#i-package"/></svg></span>
+                <div>
+                  <h3>缓冲纸箱</h3>
+                  <p>板堆之间分隔并加缓冲保护；坚固纸箱限制位移，吸收搬运与运输中的冲击。</p>
+                </div>
+              </li>
+              <li class="pack-point reveal">
+                <span class="pack-point-icon"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></span>
+                <div>
+                  <h3>检验与标识</h3>
+                  <p>OQC 核对包装、标签、数量与随货文件。外箱标签与装箱单标明料号、版本、数量与订单信息。</p>
+                </div>
+              </li>
+            </ul>
+            <p class="svc-note reveal"><strong>包装说明</strong><span>最终包装方式及特殊防护要求（如防静电托盘、干燥包装等），以报价单和订单确认为准。</span></p>
+          </div>
+          <figure class="pack-figure reveal">
+            <div class="pack-figure-frame">
+              <span class="corner corner-tl" aria-hidden="true"></span>
+              <span class="corner corner-br" aria-hidden="true"></span>
+              <img src="assets/img/hero-board-1400.webp" width="1400" height="788" loading="lazy" decoding="async" alt="一块蓝色 INTERRA 工业控制 PCBA，带散热片、接口与密集贴片元件">
+            </div>
+            <figcaption class="svc-figure-caption">
+              <span><i aria-hidden="true"></i>图 S2 / 包装前的成品 PCBA</span>
+              <span>真实产品实拍</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="svc-section svc-section-dark svc-leadtime" id="lead-time" aria-labelledby="leadtime-title">
+      <div class="svc-dark-grid" aria-hidden="true"></div>
+      <div class="container">
+        
+        <header class="svc-section-head reveal">
+          <span class="svc-num" aria-hidden="true">02</span>
+          <div>
+            <p class="svc-kicker">交期说明 / 规划参考</p>
+            <h2 class="svc-h2" id="leadtime-title">打样与批量，<br>交期看报价。</h2>
+          </div>
+        </header>
+        <p class="svc-lead reveal">打样与量产走不同路径。下表可作为前期规划参考，具体日期请以报价单为准。</p>
+        <div class="lead-grid">
+            <article class="lead-card reveal">
+              <div class="lead-card-top">
+                <span class="lead-card-tag">打样订单</span>
+                <span class="lead-card-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+              </div>
+              <h3 class="lead-card-name">打样</h3>
+              <p class="lead-card-window"><strong>3–7</strong><span>个工作日</span></p>
+              <p class="lead-card-caption">典型规划周期*</p>
+              <p class="lead-card-desc">适用于常规工艺板：完成 DFM 评审并确认订单后启动。适合设计验证与首件确认。</p>
+            </article>
+            <article class="lead-card reveal">
+              <div class="lead-card-top">
+                <span class="lead-card-tag">批量订单</span>
+                <span class="lead-card-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+              </div>
+              <h3 class="lead-card-name">批量生产</h3>
+              <p class="lead-card-window"><strong>12–20</strong><span>个工作日</span></p>
+              <p class="lead-card-caption">典型规划周期*</p>
+              <p class="lead-card-desc">适用于样件确认并下达批量订单后的重复生产。数量、层数、材料与测试要求都会影响排期。</p>
+            </article>
+        </div>
+        <div class="lead-factors reveal">
+          <p class="lead-factors-label">哪些因素会影响交期？</p>
+          <ul><li>叠层复杂度</li><li>材料供应</li><li>表面处理</li><li>数量与测试</li></ul>
+        </div>
+        <div class="lead-callout reveal">
+          <span class="lead-callout-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+          <div>
+            <p class="lead-callout-label">最终以报价单为准</p>
+            <p class="lead-callout-text">最终交期以报价单为准。</p>
+            <p class="lead-callout-note">以上周期仅为规划参考，不构成交付承诺。工作日不含周末与法定节假日。复杂叠层、特殊材料、厚铜、阻抗控制或额外测试可能需要更长时间；资料、规格与订单确认齐全后开始计算交期。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="svc-section svc-freight" id="freight" aria-labelledby="freight-title">
+      <div class="container">
+        
+        <header class="svc-section-head reveal">
+          <span class="svc-num" aria-hidden="true">03</span>
+          <div>
+            <p class="svc-kicker">运费与贸易条款</p>
+            <h2 class="svc-h2" id="freight-title">条款清楚，<br>费用明白。</h2>
+          </div>
+        </header>
+        <p class="svc-lead reveal">我们按双方约定的国际贸易术语报价与发货。EXW 与 FOB 是常见起点，指定地点或港口及所选运输服务都会写入报价单。</p>
+        <div class="freight-grid">
+            <article class="term-card reveal">
+              <div class="term-card-head">
+                <span class="term-code" aria-hidden="true">EXW</span>
+                <h3 class="term-name">工厂交货</h3>
+                <p class="term-place">指定地点：Dorothy 深圳工厂（以报价单为准）。</p>
+              </div>
+              <dl class="term-rows"><div><dt>卖方义务</dt><dd>在指定地点将货物置于买方处置之下，供买方提取。</dd></div><div><dt>买方安排</dt><dd>出口与进口清关、主运输、保险（可选）、关税与税费，除非报价单另有约定。</dd></div><div><dt>风险转移</dt><dd>货物在指定地点交由买方处置时。</dd></div></dl>
+            </article>
+            <article class="term-card reveal">
+              <div class="term-card-head">
+                <span class="term-code" aria-hidden="true">FOB</span>
+                <h3 class="term-name">装运港船上交货</h3>
+                <p class="term-place">指定装运港：以报价单所列为准。</p>
+              </div>
+              <dl class="term-rows"><div><dt>卖方义务</dt><dd>办理出口清关，并在约定装运港将货物装上船。</dd></div><div><dt>买方安排</dt><dd>主运输、保险（可选）、进口清关、关税与税费。</dd></div><div><dt>风险转移</dt><dd>货物在指定装运港装上船时。</dd></div></dl>
+            </article>
+        </div>
+        <p class="term-note reveal">EXW 与 FOB 适用 Incoterms® 2020。如报价单或合同另有书面约定，以书面约定为准。</p>
+        <div class="freight-callout reveal">
+          <div class="freight-callout-copy">
+            <p class="freight-callout-label">按单报价</p>
+            <h3 class="freight-callout-title">运费以报价单为准。</h3>
+            <p class="freight-callout-desc">运费按每票货物单独核算，取决于实际重量或体积重、箱规、目的地、服务等级及承运商附加费。除非报价单明确包含，否则运费不含在货价中。</p>
+            <p class="freight-callout-extra">可安排国际快递、空运与海运；FCA、CIF、DDP 等其他贸易术语，或买方指定运输方式，可在报价时协商并以书面确认为准。</p>
+            <ul class="freight-modes"><li><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg><span>国际快递</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg><span>空运</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-ship"/></svg><span>海运</span></li></ul>
+          </div>
+          <div class="freight-callout-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></div>
+        </div>
+      </div>
+    </section>
+    <section class="svc-section svc-tracking" id="tracking" aria-labelledby="tracking-title">
+      <div class="container">
+        <div class="tracking-grid">
+          <div class="tracking-copy">
+            
+        <header class="svc-section-head reveal">
+          <span class="svc-num" aria-hidden="true">04</span>
+          <div>
+            <p class="svc-kicker">物流追踪方式</p>
+            <h2 class="svc-h2" id="tracking-title">每一段路程，<br>都有迹可循。</h2>
+          </div>
+        </header>
+            <p class="svc-lead reveal">每次发货都会留下可查询的承运记录。以下是订单从发出到签收的追踪方法。</p>
+            <ol class="tracking-steps">
+          <li class="tracking-step reveal">
+            <span class="tracking-step-no" aria-hidden="true">01</span>
+            <div><h3>发货通知</h3><p>承运商或货代收到货物后，我们会通过订单联系渠道发送承运商名称、运单号或提单号，以及可用的追踪链接。</p></div>
+          </li>
+          <li class="tracking-step reveal">
+            <span class="tracking-step-no" aria-hidden="true">02</span>
+            <div><h3>到承运商官网查询</h3><p>打开承运商或货代的官方追踪页面并输入单号。空运或海运请使用我们提供的空运单号或提单号。</p></div>
+          </li>
+          <li class="tracking-step reveal">
+            <span class="tracking-step-no" aria-hidden="true">03</span>
+            <div><h3>正确理解物流节点</h3><p>国际快递的扫描记录通常较细；空运与海运多在仓库、机场或港口节点更新，清关期间可能暂停更新。</p></div>
+          </li>
+          <li class="tracking-step reveal">
+            <span class="tracking-step-no" aria-hidden="true">04</span>
+            <div><h3>如果物流停滞</h3><p>发货后首次扫描通常需要 24–48 小时。若状态长时间不更新或签收异常，请把订单号与运单号发给我们，我们会向承运商核实。</p></div>
+          </li>
+            </ol>
+            <div class="tracking-tip reveal">
+              <span class="tracking-tip-label">收货提醒</span>
+              <p>在验收完成前，请保留外箱、标签与装箱单。如货物到达时已损坏，请拍摄外箱照片并尽快联系我们。</p>
+            </div>
+          </div>
+          <aside class="track-panel reveal" aria-label="发货记录">
+            <div class="track-panel-head">
+              <span>发货记录</span>
+              <span class="track-panel-badge">示意 / 非实时物流</span>
+            </div>
+            <p class="track-panel-title">每票货物都会提供的信息</p>
+            <ul class="track-fields">
+            <li><span class="track-field-no" aria-hidden="true">01</span><div><span class="track-field-label">承运商 / 货代</span><strong>承运商名称与服务类型</strong></div></li>
+            <li><span class="track-field-no" aria-hidden="true">02</span><div><span class="track-field-label">运单 / 提单号</span><strong>快递单号、空运单号或提单号</strong></div></li>
+            <li><span class="track-field-no" aria-hidden="true">03</span><div><span class="track-field-label">追踪链接</span><strong>官方追踪页面或查询入口</strong></div></li>
+            </ul>
+            <ol class="track-route"><li><span class="track-dot" aria-hidden="true"></span><span>已发货</span></li><li><span class="track-dot" aria-hidden="true"></span><span>运输中</span></li><li><span class="track-dot" aria-hidden="true"></span><span>已签收</span></li></ol>
+            <p class="track-panel-note">所示节点仅为示意，实际扫描记录与覆盖范围取决于承运商或货代及所选服务。</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <div class="resource-action">
+      <div class="container resource-action-inner">
+        <a class="resource-cta" href="quote-zh.html">
+          <span>获取报价</span>
+          <span class="resource-cta-icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid-bg" aria-hidden="true"></div>
+    <div class="footer-watermark" aria-hidden="true">DOROTHY</div>
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-brandline">
+            <img class="footer-mark" src="assets/img/dorothy-mark-light.svg" width="64" height="64" alt="">
+            <div class="footer-wordmark">Dorothy<span>.</span></div>
+          </div>
+          <p class="footer-tag">精密，<span>看得见<span>。</span></span></p>
+          <p class="footer-blurb">从深圳福永出发，把每一块板做成可验证的交付。</p>
+        </div>
+        <div class="footer-col">
+          <h3>探索网站</h3>
+          <a href="zh/index.html">首页</a>
+<a href="zh/capabilities.html">制造能力</a>
+<a href="zh/industries.html">行业方案</a>
+<a href="zh/factory.html">工厂实景</a>
+<a href="zh/quality.html">品质追溯</a>
+<a href="zh/contact.html">联系我们</a>
+<a href="faq-zh.html">常见问题</a>
+<a href="how-it-works-zh.html">合作流程</a>
+<a href="shipping-zh.html">运输与交期</a>
+<a href="quote-zh.html">获取报价</a>
+        </div>
+        <div class="footer-col">
+          <h3>核心能力</h3>
+          <a href="zh/capabilities.html">高多层与混压背板</a>
+          <a href="zh/capabilities.html">HDI 与刚柔结合</a>
+          <a href="zh/capabilities.html">厚铜与散热管理</a>
+          <a href="zh/capabilities.html">一站式 PCBA</a>
+        </div>
+        <div class="footer-col footer-col-cta">
+          <h3>启动项目</h3>
+          <a class="footer-big-link" href="zh/contact.html">预约 DFM 评审 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <a class="footer-big-link" href="quote-zh.html">获取打样报价 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+          <p class="footer-location"><span aria-hidden="true">+</span>深圳 · 福永 / 45,000㎡ 智造基地</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Dorothy · PCB / PCBA 制造</span>
+        <a class="back-top" href="#top">回到顶部 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
